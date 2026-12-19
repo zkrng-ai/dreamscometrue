@@ -1,0 +1,3237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <title>LUCKY ORACLE — THE PRIVATE CELESTIAL ORACLE</title>
+  <meta name="description" content="방문자별로 독립 생성된 100개의 조합 중 당신의 직감이 선택한 단 하나의 조합을 공개하고, 공식 구매와 주변 판매점 탐색까지 연결하는 프라이빗 넘버 리추얼." />
+  <meta name="theme-color" content="#080A10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LUCKY ORACLE" />
+
+  <!-- Inline Precision Celestial Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080A10'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23C8AB70' stroke-width='1.15' stroke-opacity='0.7'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23777092' stroke-width='0.9' stroke-dasharray='2 4'/%3E%3Cpath d='M32 10 L34.6 29.4 L54 32 L34.6 34.6 L32 54 L29.4 34.6 L10 32 L29.4 29.4 Z' fill='%23E5D2A4'/%3E%3C/svg%3E" />
+
+  <!-- Minimal Inline PWA Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LUCKY%20ORACLE%22%2C%22short_name%22%3A%22LUCKY%20ORACLE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23080A10%22%2C%22theme_color%22%3A%22%23080A10%22%7D" />
+
+  <!-- Typography: Editorial Serif + Pretendard + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN SYSTEM TOKENS — LUCKY ORACLE 2.2
+          Premium Fintech Precision (70%) × Celestial Mysticism (30%)
+       ========================================================================= */
+    :root {
+      --bg-main: #080A10;
+      --bg-sub: #101522;
+      --bg-card: #151B28;
+      --bg-card-alpha: rgba(21, 27, 40, 0.82);
+      --bg-well: rgba(8, 10, 16, 0.78);
+
+      --gold: #C8AB70;
+      --gold-bright: #E5D2A4;
+      --gold-line: rgba(200, 171, 112, 0.22);
+      --gold-line-strong: rgba(200, 171, 112, 0.5);
+      --gold-tint: rgba(200, 171, 112, 0.09);
+
+      --text-main: #F2EFE8;
+      --text-sub: #9299A8;
+      --accent-sub: #777092;
+      --accent-line: rgba(119, 112, 146, 0.28);
+
+      --error: #E08D8D;
+      --error-bg: rgba(224, 141, 141, 0.08);
+      --success: #8AC4A0;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-kr-serif: 'Noto Serif KR', 'AppleMyungjo', serif;
+      --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-card: 18px;
+      --radius-inner: 12px;
+      --radius-btn: 12px;
+      --radius-tile: 7px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE CANVAS
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(ellipse 88% 46% at 50% -12%, rgba(16, 21, 34, 0.96) 0%, rgba(8, 10, 16, 0) 68%),
+        radial-gradient(circle at 86% 16%, rgba(119, 112, 146, 0.075) 0%, rgba(8, 10, 16, 0) 42%),
+        radial-gradient(circle at 12% 86%, rgba(200, 171, 112, 0.05) 0%, rgba(8, 10, 16, 0) 44%);
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        16px
+        max(28px, env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       3. CELESTIAL AMBIENT BACKDROP (Restrained, High-Readability)
+       ========================================================================= */
+    .celestial-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    #starfield-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.52;
+    }
+
+    .orbital-svg {
+      position: absolute;
+      top: -135px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(720px, 165vw);
+      height: auto;
+      opacity: 0.36;
+    }
+
+    .orbit-cw {
+      transform-origin: 340px 340px;
+      animation: spinCW 130s linear infinite;
+    }
+
+    .orbit-ccw {
+      transform-origin: 340px 340px;
+      animation: spinCCW 175s linear infinite;
+    }
+
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    /* =========================================================================
+       4. APP SHELL & RESPONSIVE WIDTH SYSTEM
+       ========================================================================= */
+    .oracle-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 468px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0 auto;
+      transition: max-width 0.35s var(--ease-out);
+    }
+
+    .oracle-shell.is-wide {
+      max-width: 980px;
+    }
+
+    /* Top Telemetry Strip */
+    .telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 8px;
+      border-bottom: 1px solid rgba(119, 112, 146, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .telemetry-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .telemetry-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(200, 171, 112, 0.72);
+      flex-shrink: 0;
+      animation: softPulse 3.4s ease-in-out infinite;
+    }
+
+    .telemetry-dot.is-server {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(138, 196, 160, 0.7);
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.48; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .telemetry-right {
+      color: var(--accent-sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Brand Identity Masthead */
+    .masthead {
+      text-align: center;
+      padding: 2px 6px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .masthead-emblem {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 7px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.34rem, 5.1vw, 1.66rem);
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+
+    .masthead-sub {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    /* Screen Switching */
+    .screen {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen.is-hidden {
+      display: none;
+    }
+
+    /* Shared Editorial Surface Card */
+    .surface-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(21, 27, 40, 0.9) 0%, rgba(16, 21, 34, 0.86) 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-card);
+      padding: 20px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.44),
+        inset 0 1px 0 rgba(229, 210, 164, 0.08);
+    }
+
+    .surface-card.is-subtle {
+      border-color: rgba(119, 112, 146, 0.24);
+      background: linear-gradient(180deg, rgba(16, 21, 34, 0.82) 0%, rgba(12, 16, 27, 0.82) 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+    }
+
+    /* =========================================================================
+       5. SCREEN A: INITIAL ENTRY & NUMBER SELECTION
+       ========================================================================= */
+    .intro-copy {
+      text-align: center;
+      padding: 2px 6px 0;
+    }
+
+    .intro-headline {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(1.18rem, 4.9vw, 1.42rem);
+      font-weight: 400;
+      line-height: 1.44;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .intro-subcopy {
+      font-size: 0.84rem;
+      font-weight: 300;
+      line-height: 1.56;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* Precision Observatory 100-Set Dial */
+    .dial-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 2px 0;
+    }
+
+    .dial-frame {
+      position: relative;
+      width: min(206px, 56vw);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-aura {
+      position: absolute;
+      inset: 16%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 171, 112, 0.14) 0%, rgba(119, 112, 146, 0.06) 48%, rgba(8, 10, 16, 0) 74%);
+      transition: transform 0.45s var(--ease-out), background 0.35s ease;
+    }
+
+    .dial-frame.is-locked .dial-aura {
+      transform: scale(1.14);
+      background: radial-gradient(circle, rgba(229, 210, 164, 0.22) 0%, rgba(200, 171, 112, 0.08) 50%, rgba(8, 10, 16, 0) 76%);
+    }
+
+    .dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .dial-inner-spin {
+      transform-origin: 120px 120px;
+      animation: spinCW 74s linear infinite;
+    }
+
+    .dial-pointer {
+      transform-origin: 120px 120px;
+      transition: transform 0.55s var(--ease-out), opacity 0.28s ease;
+      opacity: 0;
+    }
+
+    .dial-frame.is-locked .dial-pointer {
+      opacity: 1;
+    }
+
+    .dial-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    .dial-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.2em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      transition: color 0.25s ease;
+    }
+
+    .dial-frame.is-locked .dial-kicker {
+      color: var(--gold);
+    }
+
+    .dial-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2.9rem, 11.4vw, 3.6rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--gold-bright);
+      text-shadow: 0 0 24px rgba(200, 171, 112, 0.22);
+    }
+
+    .dial-frame.is-locked .dial-num {
+      font-family: var(--font-mono);
+      font-size: clamp(2.35rem, 9.4vw, 2.85rem);
+      letter-spacing: 0.06em;
+    }
+
+    .dial-caption {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* Numeric Input Card */
+    .input-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .input-sub {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .input-well {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 74px;
+      background: var(--bg-well);
+      border: 1px solid rgba(200, 171, 112, 0.3);
+      border-radius: var(--radius-inner);
+      margin-bottom: 10px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .input-well:focus-within {
+      border-color: var(--gold-bright);
+      background: rgba(8, 10, 16, 0.94);
+      box-shadow: 0 0 0 3px rgba(200, 171, 112, 0.14);
+    }
+
+    .input-well.is-error {
+      border-color: rgba(224, 141, 141, 0.72);
+      background: var(--error-bg);
+      box-shadow: 0 0 0 3px rgba(224, 141, 141, 0.12);
+    }
+
+    .corner {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: rgba(200, 171, 112, 0.5);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+    .corner.tr { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+    .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 1px 1px; }
+    .corner.br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+    .number-input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 2.2rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      color: var(--gold-bright);
+      caret-color: var(--gold);
+      padding: 0 46px;
+    }
+
+    .number-input::placeholder {
+      color: rgba(146, 153, 168, 0.36);
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(146, 153, 168, 0.25);
+      background: rgba(21, 27, 40, 0.85);
+      color: var(--text-sub);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      color: var(--text-main);
+      border-color: var(--gold-line-strong);
+    }
+
+    .input-msg {
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .input-msg.is-error {
+      color: var(--error);
+    }
+
+    .input-msg.is-ready {
+      color: var(--gold-bright);
+    }
+
+    .session-refresh-hint {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      opacity: 0.85;
+      word-break: keep-all;
+    }
+
+    /* =========================================================================
+       6. BUTTON SYSTEM (Touch-Friendly >= 44px, Clear States)
+       ========================================================================= */
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline-subtle {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.22s var(--ease-out), border-color 0.22s ease, color 0.22s ease, transform 0.14s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--gold);
+      background: linear-gradient(180deg, rgba(200, 171, 112, 0.22) 0%, rgba(200, 171, 112, 0.09) 100%);
+      color: var(--gold-bright);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(229, 210, 164, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, rgba(229, 210, 164, 0.28) 0%, rgba(200, 171, 112, 0.14) 100%);
+      border-color: var(--gold-bright);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 24px rgba(200, 171, 112, 0.18);
+    }
+
+    .btn-primary:active:not(:disabled),
+    .btn-secondary:active:not(:disabled),
+    .btn-outline-subtle:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      border-color: rgba(146, 153, 168, 0.2);
+      background: rgba(16, 21, 34, 0.65);
+      color: rgba(146, 153, 168, 0.5);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      border: 1px solid var(--gold-line);
+      background: rgba(16, 21, 34, 0.78);
+      color: var(--text-main);
+      font-size: 0.89rem;
+      font-weight: 400;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(200, 171, 112, 0.1);
+      border-color: var(--gold-line-strong);
+      color: var(--gold-bright);
+    }
+
+    .btn-outline-subtle {
+      min-height: 46px;
+      border: 1px solid var(--accent-line);
+      background: rgba(8, 10, 16, 0.45);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    .btn-outline-subtle:hover:not(:disabled) {
+      border-color: var(--gold-line-strong);
+      color: var(--text-main);
+      background: rgba(21, 27, 40, 0.72);
+    }
+
+    .btn-primary svg,
+    .btn-secondary svg,
+    .btn-outline-subtle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. REVEAL RITUAL OVERLAY (0.8 ~ 1.25s Precision Motion)
+       ========================================================================= */
+    .reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 21, 34, 0.96) 0%, rgba(8, 10, 16, 0.99) 70%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .reveal-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reveal-rig {
+      position: relative;
+      width: min(260px, 70vw);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reveal-glow {
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 210, 164, 0.34) 0%, rgba(200, 171, 112, 0.1) 46%, rgba(8, 10, 16, 0) 72%);
+      opacity: 0;
+      transform: scale(1.7);
+    }
+
+    .reveal-overlay.is-active .reveal-glow {
+      animation: gatherGlow 1.15s var(--ease-out) forwards;
+    }
+
+    @keyframes gatherGlow {
+      0% { opacity: 0; transform: scale(1.8); }
+      46% { opacity: 1; transform: scale(0.9); }
+      80% { opacity: 0.92; transform: scale(1.04); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    .reveal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .r-outer, .r-inner, .r-seal {
+      transform-origin: 140px 140px;
+    }
+
+    .reveal-overlay.is-active .r-outer { animation: rOuter 1.12s var(--ease-out) forwards; }
+    .reveal-overlay.is-active .r-inner { animation: rInner 1.12s var(--ease-out) forwards; }
+    .reveal-overlay.is-active .r-seal  { animation: rSeal 1.15s var(--ease-out) forwards; }
+
+    @keyframes rOuter {
+      0% { transform: rotate(-60deg) scale(0.92); opacity: 0.25; }
+      65% { transform: rotate(22deg) scale(1); opacity: 0.95; }
+      100% { transform: rotate(42deg) scale(1.12); opacity: 0; }
+    }
+
+    @keyframes rInner {
+      0% { transform: rotate(70deg) scale(1.08); opacity: 0.25; }
+      65% { transform: rotate(-16deg) scale(1); opacity: 0.9; }
+      100% { transform: rotate(-36deg) scale(1.16); opacity: 0; }
+    }
+
+    @keyframes rSeal {
+      0% { transform: scale(0.76); opacity: 0.2; }
+      56% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .reveal-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      opacity: 0;
+    }
+
+    .reveal-overlay.is-active .reveal-center {
+      animation: rNum 1.15s var(--ease-out) forwards;
+    }
+
+    @keyframes rNum {
+      0% { opacity: 0; transform: scale(0.9); }
+      22% { opacity: 1; transform: scale(1); }
+      78% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.1); }
+    }
+
+    .reveal-val {
+      font-family: var(--font-mono);
+      font-size: clamp(2.7rem, 10.5vw, 3.5rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+      text-indent: 0.1em;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .reveal-denom {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+
+    .reveal-status {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       8. SCREEN B: RESULT VIEW (Numbers + Purchase + Store Entry)
+       ========================================================================= */
+    .result-banner {
+      text-align: center;
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(180deg, rgba(21, 27, 40, 0.88) 0%, rgba(16, 21, 34, 0.72) 100%);
+      border: 1px solid var(--gold-line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.7;
+    }
+
+    .banner-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .selected-coord {
+      font-family: var(--font-mono);
+      font-size: clamp(1.9rem, 7.2vw, 2.35rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .selected-coord .denom {
+      font-size: 0.56em;
+      font-weight: 300;
+      color: var(--text-sub);
+      margin-left: 4px;
+    }
+
+    .banner-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .banner-lock-note {
+      margin-top: 8px;
+      font-size: 0.73rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* Two-column container on PC for Results */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .diamond {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(200, 171, 112, 0.06);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 400;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+    }
+
+    .copy-chip:hover {
+      background: rgba(200, 171, 112, 0.14);
+      border-color: var(--gold-line-strong);
+      color: var(--gold-bright);
+    }
+
+    .copy-chip:active {
+      transform: scale(0.95);
+    }
+
+    .copy-chip svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* A. LOTTO 6/45 Hero Card */
+    .lotto-card {
+      border-color: rgba(200, 171, 112, 0.36);
+      background: linear-gradient(180deg, rgba(24, 31, 47, 0.94) 0%, rgba(16, 21, 34, 0.92) 100%);
+    }
+
+    .lotto-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(6px, 2vw, 12px);
+      align-items: center;
+      justify-items: center;
+      padding: 6px 0 4px;
+    }
+
+    .lotto-medal {
+      width: 100%;
+      max-width: 60px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, rgba(44, 53, 74, 0.96) 0%, rgba(16, 21, 34, 0.98) 66%, rgba(8, 10, 16, 1) 100%);
+      border: 1px solid rgba(200, 171, 112, 0.56);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.5),
+        0 0 18px rgba(200, 171, 112, 0.09),
+        inset 0 1px 2px rgba(229, 210, 164, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .lotto-medal:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+    }
+
+    .lotto-medal:active {
+      transform: scale(0.95);
+    }
+
+    .lotto-medal::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 171, 112, 0.18);
+      pointer-events: none;
+    }
+
+    .lotto-medal span {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 4.3vw, 1.26rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .lotto-hint {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    /* B. PENSION LOTTERY 720+ (Set No | 조 | 6 Digits | Copy) */
+    .pension-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pension-row {
+      display: grid;
+      grid-template-columns: 28px 42px minmax(0, 1fr) 38px;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 6px 7px 10px;
+      background: rgba(8, 10, 16, 0.58);
+      border: 1px solid rgba(200, 171, 112, 0.14);
+      border-radius: 11px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pension-row:hover {
+      border-color: rgba(200, 171, 112, 0.34);
+      background: rgba(16, 21, 34, 0.76);
+    }
+
+    .p-set-no {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+      text-align: left;
+      user-select: none;
+    }
+
+    .p-group-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(200, 171, 112, 0.12);
+      border: 1px solid rgba(200, 171, 112, 0.32);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .p-digits {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(3px, 1.1vw, 6px);
+    }
+
+    .p-digit {
+      height: clamp(32px, 8.2vw, 37px);
+      border-radius: var(--radius-tile);
+      background: rgba(21, 27, 40, 0.76);
+      border: 1px solid rgba(119, 112, 146, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: clamp(0.92rem, 3.8vw, 1.08rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .p-copy-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .p-copy-btn:hover {
+      color: var(--gold-bright);
+      background: rgba(200, 171, 112, 0.09);
+      border-color: var(--gold-line);
+    }
+
+    .p-copy-btn:active {
+      transform: scale(0.92);
+    }
+
+    .p-copy-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    /* Copy & Reset Primary Bar */
+    .result-primary-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       9. PART 7 & 8: MAKE YOUR MOVE (PURCHASE) + FIND YOUR LUCKY SPOT (MAP)
+       ========================================================================= */
+    .secondary-sections {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .section-desc {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .purchase-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .purchase-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px 15px 14px;
+      border-radius: var(--radius-inner);
+      background: rgba(8, 10, 16, 0.54);
+      border: 1px solid rgba(200, 171, 112, 0.18);
+      transition: border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .purchase-tile:hover {
+      border-color: var(--gold-line-strong);
+      background: rgba(16, 21, 34, 0.72);
+    }
+
+    .purchase-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .purchase-name {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+
+    .purchase-badge {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(119, 112, 146, 0.26);
+    }
+
+    .purchase-note {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    .purchase-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-line);
+      background: rgba(200, 171, 112, 0.08);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .purchase-link-btn:hover {
+      background: rgba(200, 171, 112, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .compliance-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(119, 112, 146, 0.16);
+      font-size: 0.72rem;
+      line-height: 1.56;
+      color: var(--text-sub);
+      opacity: 0.85;
+      word-break: keep-all;
+    }
+
+    .spot-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ext-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(119, 112, 146, 0.28);
+      background: rgba(8, 10, 16, 0.48);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .ext-link-pill:hover {
+      border-color: var(--gold-line-strong);
+      color: var(--gold-bright);
+      background: rgba(200, 171, 112, 0.08);
+    }
+
+    /* =========================================================================
+       10. SCREEN C: NEARBY STORE MAP VIEW
+       ========================================================================= */
+    .map-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(21, 27, 40, 0.78);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .back-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .loc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 21, 34, 0.85);
+      border: 1px solid rgba(119, 112, 146, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-sub);
+    }
+
+    .map-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .region-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(200, 171, 112, 0.26);
+      background: var(--bg-well);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .region-input:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .region-input::placeholder {
+      color: rgba(146, 153, 168, 0.56);
+    }
+
+    .search-submit-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 1px solid var(--gold);
+      background: rgba(200, 171, 112, 0.16);
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .search-submit-btn:hover {
+      background: rgba(200, 171, 112, 0.26);
+    }
+
+    .radius-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radius-pills {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .radius-pill {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(119, 112, 146, 0.3);
+      background: rgba(8, 10, 16, 0.55);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    .radius-pill.is-active {
+      border-color: var(--gold);
+      background: rgba(200, 171, 112, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .gps-retry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(200, 171, 112, 0.08);
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Map + List Responsive Workspace */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .map-canvas-box {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      border: 1px solid var(--gold-line);
+      background: var(--bg-sub);
+    }
+
+    #kakao-map {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-overlay-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16, 21, 34, 0.94) 0%, rgba(8, 10, 16, 0.96) 100%);
+      z-index: 4;
+    }
+
+    .map-overlay-state.is-hidden {
+      display: none;
+    }
+
+    .skeleton-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(200, 171, 112, 0.22);
+      border-top-color: var(--gold-bright);
+      animation: spinCW 0.9s linear infinite;
+    }
+
+    .map-state-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .map-state-desc {
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-sub);
+      max-width: 320px;
+      word-break: keep-all;
+    }
+
+    .map-fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Store List */
+    .store-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .store-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-inner);
+      background: rgba(8, 10, 16, 0.58);
+      border: 1px solid rgba(119, 112, 146, 0.24);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .store-card:hover,
+    .store-card.is-selected {
+      border-color: var(--gold);
+      background: rgba(21, 27, 40, 0.92);
+    }
+
+    .store-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .store-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .store-dist {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .store-addr {
+      font-size: 0.77rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .store-phone {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .store-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .store-source-tag {
+      font-size: 0.67rem;
+      color: var(--accent-sub);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(119, 112, 146, 0.28);
+    }
+
+    .store-links {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .store-mini-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-line);
+      background: rgba(200, 171, 112, 0.08);
+      color: var(--gold-bright);
+      font-size: 0.73rem;
+    }
+
+    .store-mini-link:hover {
+      background: rgba(200, 171, 112, 0.18);
+    }
+
+    .accuracy-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-inner);
+      background: rgba(16, 21, 34, 0.75);
+      border: 1px solid rgba(119, 112, 146, 0.24);
+      font-size: 0.75rem;
+      line-height: 1.56;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .accuracy-box strong {
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    .accuracy-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* =========================================================================
+       11. STAGGER ANIMATIONS, GLOBAL FOOTER & TEMPORARY TOAST
+       ========================================================================= */
+    @keyframes fadeLift {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .stagger-in {
+      opacity: 0;
+      animation: fadeLift 0.45s var(--ease-out) forwards;
+    }
+
+    .oracle-footer {
+      text-align: center;
+      padding: 10px 8px 4px;
+      border-top: 1px solid rgba(119, 112, 146, 0.14);
+      margin-top: 4px;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.72rem;
+      font-weight: 300;
+      line-height: 1.58;
+      color: var(--text-sub);
+      opacity: 0.78;
+      word-break: keep-all;
+    }
+
+    /* Toast: Strictly invisible when idle, shown ONLY temporarily on user action */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+      transform: translate(-50%, 16px);
+      background: rgba(16, 21, 34, 0.96);
+      border: 1px solid var(--gold-line-strong);
+      color: var(--text-main);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-out), visibility 0.24s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .toast svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold-bright);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       12. RESPONSIVE BREAKPOINTS (Small Mobile 375px / Standard 390px / PC 1440px)
+       ========================================================================= */
+    @media (max-width: 379px) {
+      .surface-card { padding: 16px 14px; }
+      .pension-row {
+        grid-template-columns: 24px 38px minmax(0, 1fr) 34px;
+        gap: 4px;
+        padding: 6px 4px 6px 8px;
+      }
+      .p-group-badge { font-size: 0.69rem; height: 26px; }
+      .p-digit { font-size: 0.88rem; height: 30px; }
+      .p-copy-btn { width: 34px; height: 34px; }
+    }
+
+    @media (min-width: 820px) {
+      body {
+        padding-top: 28px;
+        padding-bottom: 42px;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: stretch;
+      }
+
+      .result-primary-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .secondary-sections {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: stretch;
+      }
+
+      .purchase-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .map-workspace {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: start;
+      }
+
+      .map-canvas-box {
+        height: 460px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-cw, .orbit-ccw, .dial-inner-spin, .telemetry-dot, .skeleton-ring {
+        animation: none !important;
+      }
+      .stagger-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal-overlay, .reveal-glow, .r-outer, .r-inner, .r-seal, .reveal-center {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Restrained Celestial Ambient Backdrop -->
+  <div class="celestial-layer" aria-hidden="true">
+    <canvas id="starfield-canvas"></canvas>
+    <svg class="orbital-svg" viewBox="0 0 680 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="orbit-cw">
+        <circle cx="340" cy="340" r="306" stroke="#C8AB70" stroke-opacity="0.12" stroke-width="0.7" />
+        <circle cx="340" cy="34" r="2" fill="#E5D2A4" fill-opacity="0.58" />
+        <circle cx="602" cy="494" r="1.5" fill="#777092" fill-opacity="0.65" />
+      </g>
+      <g class="orbit-ccw">
+        <circle cx="340" cy="340" r="236" stroke="#777092" stroke-opacity="0.2" stroke-width="0.65" stroke-dasharray="2 7" />
+        <circle cx="152" cy="196" r="1.5" fill="#C8AB70" fill-opacity="0.5" />
+        <circle cx="220" cy="154" r="1.1" fill="#F2EFE8" fill-opacity="0.4" />
+        <circle cx="282" cy="176" r="1.3" fill="#C8AB70" fill-opacity="0.4" />
+        <path d="M152 196 L220 154 L282 176" stroke="#777092" stroke-opacity="0.2" stroke-width="0.6" />
+      </g>
+      <circle cx="340" cy="340" r="160" stroke="#C8AB70" stroke-opacity="0.09" stroke-width="0.6" />
+      <line x1="340" y1="22" x2="340" y2="658" stroke="#777092" stroke-opacity="0.08" stroke-width="0.6" />
+      <line x1="22" y1="340" x2="658" y2="340" stroke="#777092" stroke-opacity="0.08" stroke-width="0.6" />
+    </svg>
+  </div>
+
+  <!-- Application Shell -->
+  <main id="oracle-shell" class="oracle-shell">
+
+    <!-- Top Telemetry Bar -->
+    <div class="telemetry-bar" aria-label="프라이빗 세션 상태">
+      <span class="telemetry-left">
+        <span id="telemetry-dot" class="telemetry-dot" aria-hidden="true"></span>
+        <span id="telemetry-mode">THE PRIVATE CELESTIAL ORACLE</span>
+      </span>
+      <span id="telemetry-badge" class="telemetry-right">100 CANDIDATES</span>
+    </div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-emblem" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.5" />
+          <circle cx="18" cy="18" r="10" stroke="#777092" stroke-width="0.7" stroke-dasharray="1.5 3" />
+          <path d="M18 4.5L19.6 16.4L31.5 18L19.6 19.6L18 31.5L16.4 19.6L4.5 18L16.4 16.4L18 4.5Z" fill="#E5D2A4" />
+          <circle cx="18" cy="18" r="1.8" fill="#080A10" />
+        </svg>
+      </div>
+      <h1 class="masthead-title">LUCKY ORACLE</h1>
+      <p class="masthead-sub">THE PRIVATE NUMBER RITUAL</p>
+    </header>
+
+    <!-- =======================================================================
+         SCREEN A: INITIAL ACCESS & NUMBER SELECTION (1 ~ 100)
+         ======================================================================= -->
+    <section id="screen-select" class="screen" aria-label="운명의 숫자 선택">
+
+      <div class="intro-copy">
+        <h2 class="intro-headline">오늘, 당신의 직감이 가리키는 숫자는?</h2>
+        <p class="intro-subcopy">100개의 조합이 준비되었습니다.<br />당신의 직감을 믿고 하나를 선택하세요.</p>
+      </div>
+
+      <!-- Precision 100-Division Observatory Dial -->
+      <div class="dial-wrap">
+        <div id="dial-frame" class="dial-frame">
+          <div class="dial-aura" aria-hidden="true"></div>
+          <svg class="dial-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="120" cy="120" r="108" stroke="#777092" stroke-opacity="0.28" stroke-width="0.8" />
+            <g id="dial-ticks"></g>
+            <g class="dial-inner-spin">
+              <circle cx="120" cy="120" r="84" stroke="#C8AB70" stroke-opacity="0.26" stroke-width="0.8" stroke-dasharray="2 6" />
+              <circle cx="120" cy="36" r="1.8" fill="#E5D2A4" fill-opacity="0.8" />
+              <circle cx="120" cy="204" r="1.2" fill="#777092" fill-opacity="0.8" />
+            </g>
+            <circle cx="120" cy="120" r="68" fill="rgba(8, 10, 16, 0.56)" stroke="#C8AB70" stroke-opacity="0.34" stroke-width="0.8" />
+            <g id="dial-pointer" class="dial-pointer">
+              <line x1="120" y1="12" x2="120" y2="30" stroke="#E5D2A4" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="120" cy="12" r="3.1" fill="#E5D2A4" />
+              <circle cx="120" cy="12" r="6.4" stroke="#C8AB70" stroke-opacity="0.45" stroke-width="0.8" />
+            </g>
+          </svg>
+
+          <div class="dial-center">
+            <span id="dial-kicker" class="dial-kicker">READY</span>
+            <span id="dial-num" class="dial-num">100</span>
+            <span id="dial-caption" class="dial-caption">CANDIDATE SETS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Number Selection Card -->
+      <div class="surface-card">
+        <div class="input-header">
+          <label for="number-input" class="input-label">01 — 100 중 하나의 숫자를 입력하세요.</label>
+          <p class="input-sub">01 — 100 / ONE NUMBER, ONE DESTINY</p>
+        </div>
+
+        <form id="selection-form" novalidate>
+          <div id="input-well" class="input-well">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <input
+              id="number-input"
+              class="number-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="3"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="01–100"
+              aria-describedby="input-msg"
+            />
+
+            <button type="button" id="clear-btn" class="clear-btn" aria-label="입력 숫자 지우기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <p id="input-msg" class="input-msg" aria-live="polite">
+            세션당 한 번의 직감만 공개됩니다.
+          </p>
+
+          <button type="submit" id="reveal-btn" class="btn-primary" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L13.8 10.2L21.5 12L13.8 13.8L12 21.5L10.2 13.8L2.5 12L10.2 10.2L12 2.5Z" fill="currentColor" />
+            </svg>
+            <span>운명의 조합 확인하기</span>
+          </button>
+        </form>
+
+        <p class="session-refresh-hint">새로고침하면 기존 100개 후보는 폐기되고 새로운 100개 조합이 생성됩니다.</p>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         SCREEN B: RESULT REVEAL + OFFICIAL PURCHASE + STORE MAP ENTRY
+         ======================================================================= -->
+    <section id="screen-result" class="screen is-hidden" aria-label="공개된 행운의 조합">
+
+      <!-- Selected Coordinate Banner -->
+      <div class="result-banner stagger-in" style="animation-delay: 0ms;">
+        <p class="banner-kicker">YOUR SELECTED NUMBER</p>
+        <div id="result-coord" class="selected-coord">037<span class="denom">/ 100</span></div>
+        <p class="banner-desc">당신이 선택한 숫자의 조합이 도착했습니다.</p>
+        <p class="banner-lock-note">이 세션의 선택이 확정되었습니다. 다른 숫자를 선택하려면 새로운 100개 조합을 생성해 주세요.</p>
+      </div>
+
+      <!-- Primary Results: Lotto 6/45 + Pension Lottery 720+ -->
+      <div class="result-grid">
+
+        <!-- A. LOTTO 6/45 -->
+        <article class="surface-card lotto-card stagger-in" style="animation-delay: 80ms;" aria-labelledby="lotto-heading">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="diamond" aria-hidden="true"></span>
+              <h2 id="lotto-heading" class="card-title">LOTTO 6/45</h2>
+            </div>
+            <button type="button" id="copy-lotto-btn" class="copy-chip" aria-label="로또 6/45 번호 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>로또 번호 복사</span>
+            </button>
+          </div>
+
+          <div id="lotto-container" class="lotto-grid" aria-label="추천 로또 6개 번호"></div>
+          <p class="lotto-hint">각 번호 메달을 누르면 개별 숫자를 복사할 수 있습니다.</p>
+        </article>
+
+        <!-- B. PENSION LOTTERY 720+ -->
+        <article class="surface-card stagger-in" style="animation-delay: 150ms;" aria-labelledby="pension-heading">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="diamond" aria-hidden="true"></span>
+              <h2 id="pension-heading" class="card-title">PENSION LOTTERY 720+</h2>
+            </div>
+            <button type="button" id="copy-pension-btn" class="copy-chip" aria-label="연금복권 5세트 전체 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>연금복권 전체 복사</span>
+            </button>
+          </div>
+
+          <div id="pension-container" class="pension-list" aria-label="추천 연금복권 5세트"></div>
+        </article>
+
+      </div>
+
+      <!-- Copy All & New 100-Set Session -->
+      <div class="result-primary-actions stagger-in" style="animation-delay: 210ms;">
+        <button type="button" id="copy-all-btn" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>전체 조합 복사 (로또 + 연금복권)</span>
+        </button>
+
+        <button type="button" id="new-session-btn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>새로운 100개 조합 생성</span>
+        </button>
+      </div>
+
+      <!-- Secondary Actions: PART 7 (Official Purchase) & PART 8 (Nearby Store Map) -->
+      <div class="secondary-sections stagger-in" style="animation-delay: 270ms;">
+
+        <!-- PART 7: MAKE YOUR MOVE -->
+        <section class="surface-card is-subtle" aria-labelledby="purchase-heading">
+          <h2 id="purchase-heading" class="section-eyebrow">MAKE YOUR MOVE</h2>
+          <p class="section-desc">당신이 선택한 조합을 현실로 옮겨보세요.</p>
+
+          <div class="purchase-cards">
+            <div class="purchase-tile">
+              <div class="purchase-meta">
+                <span class="purchase-name">LOTTO 6/45</span>
+                <span class="purchase-badge">공식 연결</span>
+              </div>
+              <p class="purchase-note">복사한 6개 번호를 참고해 동행복권 공식 페이지에서 직접 선택·구매할 수 있습니다.</p>
+              <a
+                href="https://www.dhlottery.co.kr/lt645/intro"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="purchase-link-btn"
+              >
+                <span>동행복권에서 구매하기</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="purchase-tile">
+              <div class="purchase-meta">
+                <span class="purchase-name">PENSION LOTTERY 720+</span>
+                <span class="purchase-badge">공식 연결</span>
+              </div>
+              <p class="purchase-note">조 번호와 6자리 번호를 복사한 뒤 동행복권 공식 페이지에서 직접 구매해 보세요.</p>
+              <a
+                href="https://www.dhlottery.co.kr/pt720/intro"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="purchase-link-btn"
+              >
+                <span>연금복권 구매하기</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <p class="compliance-note">
+            본 서비스는 공식 구매 페이지 연결만 제공하며 결제·자동입력·본인인증을 처리하지 않습니다. 구매 가능 시간, 자격, 구매 방식 및 정책은 동행복권 공식 사이트 안내를 우선 확인해 주세요. (만 19세 미만은 복권을 구매할 수 없습니다.)
+          </p>
+        </section>
+
+        <!-- PART 8: FIND YOUR LUCKY SPOT -->
+        <section class="surface-card is-subtle" aria-labelledby="spot-heading">
+          <h2 id="spot-heading" class="section-eyebrow">FIND YOUR LUCKY SPOT</h2>
+          <p class="section-desc">당신의 행운을 구매할 가까운 장소를 찾아보세요.</p>
+
+          <button type="button" id="open-map-btn" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>내 주변 로또 판매점 찾기 ↗</span>
+          </button>
+
+          <p class="compliance-note" style="margin-top: 12px;">
+            버튼을 누를 때만 현재 위치 권한을 요청하며, 위치 정보는 서버에 저장하지 않습니다. 권한을 허용하지 않아도 지역 검색 및 외부 지도를 이용할 수 있습니다.
+          </p>
+
+          <div class="spot-quick-links">
+            <a href="https://www.dhlottery.co.kr/prchsplcsrch/home" target="_blank" rel="noopener noreferrer" class="ext-link-pill">
+              동행복권 공식 판매점 검색 ↗
+            </a>
+            <a href="https://map.kakao.com/link/search/로또판매점" target="_blank" rel="noopener noreferrer" class="ext-link-pill">
+              카카오맵 ↗
+            </a>
+            <a href="https://map.naver.com/p/search/로또판매점" target="_blank" rel="noopener noreferrer" class="ext-link-pill">
+              네이버지도 ↗
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         SCREEN C: NEARBY LOTTERY STORE MAP VIEW
+         ======================================================================= -->
+    <section id="screen-map" class="screen is-hidden" aria-label="주변 로또 판매점 지도">
+
+      <div class="map-topbar">
+        <button type="button" id="back-to-result-btn" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>선택 조합으로 돌아가기</span>
+        </button>
+
+        <span id="loc-status-pill" class="loc-status-pill">LOCATION READY</span>
+      </div>
+
+      <div class="surface-card">
+        <h2 class="section-eyebrow">FIND YOUR LUCKY SPOT</h2>
+        <p class="section-desc">현재 위치 또는 지역명으로 가까운 복권 판매점을 거리순으로 탐색합니다.</p>
+
+        <div class="map-controls">
+          <form id="region-search-form" class="search-row" novalidate>
+            <input
+              id="region-input"
+              class="region-input"
+              type="text"
+              placeholder="지역 또는 역 이름 입력 (예: 여의도, 강남역)"
+              aria-label="지역 또는 상호명 직접 검색"
+            />
+            <button type="submit" class="search-submit-btn">검색</button>
+          </form>
+
+          <div class="radius-row">
+            <div class="radius-pills" role="group" aria-label="검색 반경 선택">
+              <button type="button" class="radius-pill is-active" data-radius="3000">3km</button>
+              <button type="button" class="radius-pill" data-radius="5000">5km</button>
+              <button type="button" class="radius-pill" data-radius="10000">10km</button>
+              <button type="button" class="radius-pill" data-radius="20000">20km</button>
+            </div>
+
+            <button type="button" id="gps-retry-btn" class="gps-retry-btn">
+              <span>내 위치로 다시 찾기</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Map + Synchronized Store List -->
+      <div class="map-workspace">
+        <div class="map-canvas-box">
+          <div id="kakao-map" aria-label="주변 복권 판매점 지도"></div>
+          <div id="map-overlay-state" class="map-overlay-state">
+            <div id="map-spinner" class="skeleton-ring" aria-hidden="true"></div>
+            <p id="map-state-title" class="map-state-title">현재 위치를 확인하고 있습니다</p>
+            <p id="map-state-desc" class="map-state-desc">브라우저 위치 권한 팝업이 표시되면 허용을 선택해 주세요.</p>
+            <div id="map-fallback-actions" class="map-fallback-actions"></div>
+          </div>
+        </div>
+
+        <div id="store-list" class="store-list-wrap" aria-label="주변 판매점 목록">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Official vs Map Search Accuracy Notice -->
+      <div class="accuracy-box">
+        <strong>판매점 정보 안내:</strong> 지도 검색 결과는 카카오맵 키워드('복권판매점'·'로또 판매점') 기반 일반 검색 결과이며, 공식 복권 판매점 등록 여부나 로또 6/45 · 연금복권 720+ 개별 취급 여부를 보증하지 않습니다. 정확한 취급 복권과 공식 판매점 정보는 동행복권 공식 검색 페이지에서 확인해 주세요.
+        <div class="accuracy-links">
+          <a href="https://www.dhlottery.co.kr/prchsplcsrch/home" target="_blank" rel="noopener noreferrer" class="ext-link-pill">
+            동행복권 공식 판매점 검색 ↗
+          </a>
+          <a id="ext-kakao-link" href="https://map.kakao.com/link/search/로또판매점" target="_blank" rel="noopener noreferrer" class="ext-link-pill">
+            카카오맵에서 보기 ↗
+          </a>
+          <a id="ext-naver-link" href="https://map.naver.com/p/search/로또판매점" target="_blank" rel="noopener noreferrer" class="ext-link-pill">
+            네이버지도에서 보기 ↗
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="oracle-footer">
+      <p class="footer-disclaimer">
+        모든 번호는 균등한 확률로 무작위 생성됩니다. 특정 번호가 실제 복권의 당첨 확률을 높여주지는 않습니다.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================================
+       REVEAL RITUAL OVERLAY (0.8 ~ 1.25s)
+       ========================================================================= -->
+  <div id="reveal-overlay" class="reveal-overlay" aria-hidden="true">
+    <div class="reveal-rig">
+      <div class="reveal-glow"></div>
+      <svg class="reveal-svg" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="r-outer">
+          <circle cx="140" cy="140" r="122" stroke="#C8AB70" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="6 8" />
+          <circle cx="140" cy="18" r="2.4" fill="#E5D2A4" />
+          <circle cx="140" cy="262" r="2" fill="#777092" />
+        </g>
+        <g class="r-inner">
+          <circle cx="140" cy="140" r="96" stroke="#777092" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="2 5" />
+          <line x1="140" y1="36" x2="140" y2="54" stroke="#E5D2A4" stroke-width="1.2" />
+          <line x1="140" y1="226" x2="140" y2="244" stroke="#E5D2A4" stroke-width="1.2" />
+          <line x1="36" y1="140" x2="54" y2="140" stroke="#C8AB70" stroke-width="1" />
+          <line x1="226" y1="140" x2="244" y2="140" stroke="#C8AB70" stroke-width="1" />
+        </g>
+        <g class="r-seal">
+          <circle cx="140" cy="140" r="72" stroke="#E5D2A4" stroke-opacity="0.72" stroke-width="1.1" />
+          <circle cx="140" cy="140" r="64" stroke="#C8AB70" stroke-opacity="0.28" stroke-width="0.7" />
+        </g>
+      </svg>
+
+      <div class="reveal-center">
+        <div id="reveal-val" class="reveal-val">037</div>
+        <div class="reveal-denom">OF 100 CANDIDATES</div>
+      </div>
+    </div>
+    <p id="reveal-status" class="reveal-status">CALIBRATING ORACLE...</p>
+  </div>
+
+  <!-- Temporary Copy Toast (Hidden by default; shown only after copy action) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-msg">번호가 복사되었습니다</span>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         1. CLIENT CRYPTOGRAPHIC FALLBACK RNG (Web Crypto + Rejection Sampling)
+            Used ONLY when server-side Redis/Supabase storage is not configured.
+         ======================================================================= */
+      const UINT32_RANGE = 0x100000000;
+      const rngBuf = new Uint32Array(1);
+
+      function browserRandomInt(min, max) {
+        const range = max - min + 1;
+        if (range <= 1) return min;
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const limit = UINT32_RANGE - (UINT32_RANGE % range);
+          let val;
+          do {
+            window.crypto.getRandomValues(rngBuf);
+            val = rngBuf[0];
+          } while (val >= limit);
+          return min + (val % range);
+        }
+        return min + Math.floor(Math.random() * range);
+      }
+
+      function drawLocalLottoSet() {
+        const pool = Array.from({ length: 45 }, (_, i) => i + 1);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = browserRandomInt(0, i);
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        return pool.slice(0, 6).sort((a, b) => a - b).map((n) => String(n).padStart(2, '0'));
+      }
+
+      function buildLocalCandidatePool() {
+        const lottoKeys = new Set();
+        const lottoSets = [];
+        while (lottoSets.length < 100) {
+          const set = drawLocalLottoSet();
+          const key = set.join('-');
+          if (!lottoKeys.has(key)) {
+            lottoKeys.add(key);
+            lottoSets.push(set);
+          }
+        }
+
+        const pensionUnique = new Set();
+        while (pensionUnique.size < 500) {
+          pensionUnique.add(String(browserRandomInt(0, 999999)).padStart(6, '0'));
+        }
+        const pensionAll = Array.from(pensionUnique);
+
+        const pkgs = [];
+        for (let i = 0; i < 100; i++) {
+          const pension = [];
+          for (let j = 0; j < 5; j++) {
+            pension.push({
+              group: browserRandomInt(1, 5),
+              number: pensionAll[i * 5 + j]
+            });
+          }
+          pkgs.push({ number: i + 1, lotto: lottoSets[i], pension });
+        }
+        return Object.freeze(pkgs);
+      }
+
+      function generateLocalCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = '';
+        for (let i = 0; i < 4; i++) out += chars[browserRandomInt(0, chars.length - 1)];
+        return out;
+      }
+
+      /* =======================================================================
+         2. APPLICATION STATE (Private Closure, Never Persisted Across Refresh)
+         ======================================================================= */
+      const appState = {
+        mode: 'initializing', // 'server' | 'local'
+        sessionToken: null,
+        sessionCode: '',
+        localPool: null,
+        lockedSelection: null,
+        revealedPackage: null,
+        isRevealing: false,
+        config: {
+          kakaoMapEnabled: false,
+          kakaoRestEnabled: false,
+          kakaoMapJsKey: null
+        },
+        map: {
+          sdkLoaded: false,
+          instance: null,
+          markers: [],
+          userMarker: null,
+          infoWindow: null,
+          currentCoords: null,
+          currentRadius: 3000,
+          stores: [],
+          selectedStoreId: null
+        }
+      };
+
+      /* =======================================================================
+         3. DOM REFERENCES
+         ======================================================================= */
+      const shell = document.getElementById('oracle-shell');
+      const telemetryDot = document.getElementById('telemetry-dot');
+      const telemetryMode = document.getElementById('telemetry-mode');
+      const telemetryBadge = document.getElementById('telemetry-badge');
+
+      const screenSelect = document.getElementById('screen-select');
+      const screenResult = document.getElementById('screen-result');
+      const screenMap = document.getElementById('screen-map');
+
+      const dialFrame = document.getElementById('dial-frame');
+      const dialTicks = document.getElementById('dial-ticks');
+      const dialPointer = document.getElementById('dial-pointer');
+      const dialKicker = document.getElementById('dial-kicker');
+      const dialNum = document.getElementById('dial-num');
+      const dialCaption = document.getElementById('dial-caption');
+
+      const selectionForm = document.getElementById('selection-form');
+      const inputWell = document.getElementById('input-well');
+      const numberInput = document.getElementById('number-input');
+      const clearBtn = document.getElementById('clear-btn');
+      const inputMsg = document.getElementById('input-msg');
+      const revealBtn = document.getElementById('reveal-btn');
+
+      const revealOverlay = document.getElementById('reveal-overlay');
+      const revealVal = document.getElementById('reveal-val');
+      const revealStatus = document.getElementById('reveal-status');
+
+      const resultCoord = document.getElementById('result-coord');
+      const lottoContainer = document.getElementById('lotto-container');
+      const pensionContainer = document.getElementById('pension-container');
+      const copyLottoBtn = document.getElementById('copy-lotto-btn');
+      const copyPensionBtn = document.getElementById('copy-pension-btn');
+      const copyAllBtn = document.getElementById('copy-all-btn');
+      const newSessionBtn = document.getElementById('new-session-btn');
+      const openMapBtn = document.getElementById('open-map-btn');
+
+      const backToResultBtn = document.getElementById('back-to-result-btn');
+      const locStatusPill = document.getElementById('loc-status-pill');
+      const regionSearchForm = document.getElementById('region-search-form');
+      const regionInput = document.getElementById('region-input');
+      const radiusPills = document.querySelectorAll('.radius-pill');
+      const gpsRetryBtn = document.getElementById('gps-retry-btn');
+      const mapOverlayState = document.getElementById('map-overlay-state');
+      const mapSpinner = document.getElementById('map-spinner');
+      const mapStateTitle = document.getElementById('map-state-title');
+      const mapStateDesc = document.getElementById('map-state-desc');
+      const mapFallbackActions = document.getElementById('map-fallback-actions');
+      const storeListEl = document.getElementById('store-list');
+      const extKakaoLink = document.getElementById('ext-kakao-link');
+      const extNaverLink = document.getElementById('ext-naver-link');
+
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer = null;
+
+      const COPY_SVG = `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      `;
+
+      /* =======================================================================
+         4. VIEW NAVIGATION & DIAL RENDERER
+         ======================================================================= */
+      function showScreen(name) {
+        screenSelect.classList.toggle('is-hidden', name !== 'select');
+        screenResult.classList.toggle('is-hidden', name !== 'result');
+        screenMap.classList.toggle('is-hidden', name !== 'map');
+        shell.classList.toggle('is-wide', name === 'result' || name === 'map');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function buildDialTicks() {
+        const NS = 'http://www.w3.org/2000/svg';
+        const frag = document.createDocumentFragment();
+        const cx = 120;
+        const cy = 120;
+        for (let i = 0; i < 100; i++) {
+          const rad = ((i / 100) * 360 - 90) * (Math.PI / 180);
+          const isMajor = i % 10 === 0;
+          const isMid = i % 5 === 0 && !isMajor;
+          const rOut = 104;
+          const rIn = isMajor ? 94 : isMid ? 97.5 : 100;
+
+          const line = document.createElementNS(NS, 'line');
+          line.setAttribute('x1', (cx + Math.cos(rad) * rIn).toFixed(2));
+          line.setAttribute('y1', (cy + Math.sin(rad) * rIn).toFixed(2));
+          line.setAttribute('x2', (cx + Math.cos(rad) * rOut).toFixed(2));
+          line.setAttribute('y2', (cy + Math.sin(rad) * rOut).toFixed(2));
+          line.setAttribute('stroke', isMajor ? '#C8AB70' : '#777092');
+          line.setAttribute('stroke-opacity', isMajor ? '0.68' : isMid ? '0.4' : '0.24');
+          line.setAttribute('stroke-width', isMajor ? '1.15' : '0.75');
+          frag.appendChild(line);
+        }
+        dialTicks.replaceChildren(frag);
+      }
+
+      /* =======================================================================
+         5. SERVER CONFIG & SESSION LIFECYCLE
+         ======================================================================= */
+      async function loadConfig() {
+        try {
+          const res = await fetch('/api/config', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok) {
+              appState.config.kakaoMapEnabled = Boolean(data.kakaoMapEnabled);
+              appState.config.kakaoRestEnabled = Boolean(data.kakaoRestEnabled);
+              appState.config.kakaoMapJsKey = data.kakaoMapJsKey || null;
+            }
+          }
+        } catch (_) {
+          // Static file hosting without Vercel /api routes
+        }
+      }
+
+      async function createNewSession(notifyToast = false) {
+        appState.lockedSelection = null;
+        appState.revealedPackage = null;
+        appState.sessionToken = null;
+        appState.localPool = null;
+
+        numberInput.value = '';
+        updateInputUI(false);
+        showScreen('select');
+
+        try {
+          const res = await fetch('/api/session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok && data.mode === 'server' && data.sessionToken) {
+              appState.mode = 'server';
+              appState.sessionToken = data.sessionToken;
+              appState.sessionCode = data.sessionCode || 'SEAL';
+              telemetryDot.classList.add('is-server');
+              telemetryMode.textContent = 'SERVER SEALED SESSION';
+              telemetryBadge.textContent = `100 SETS · #${appState.sessionCode}`;
+              if (notifyToast) showToast('새로운 100개 조합이 서버에 준비되었습니다');
+              return;
+            }
+          }
+        } catch (_) {
+          // Fallback cleanly to local cryptographic generation
+        }
+
+        // Honest Local Private Mode when server storage is not configured
+        appState.mode = 'local';
+        appState.localPool = buildLocalCandidatePool();
+        appState.sessionCode = generateLocalCode();
+        telemetryDot.classList.remove('is-server');
+        telemetryMode.textContent = 'LOCAL PRIVATE SESSION';
+        telemetryBadge.textContent = `100 SETS · #${appState.sessionCode}`;
+        if (notifyToast) showToast('새로운 100개 조합이 준비되었습니다');
+      }
+
+      /* =======================================================================
+         6. INPUT VALIDATION (1 ~ 100 Strict Integer)
+         ======================================================================= */
+      const VALID_INT_REGEX = /^(0?[1-9]|[1-9][0-9]|100)$/;
+
+      function formatVisualNum(n) {
+        return n === 100 ? '100' : String(n).padStart(2, '0');
+      }
+
+      function formatCoord3(n) {
+        return String(n).padStart(3, '0');
+      }
+
+      function parseSelection(raw) {
+        const trimmed = raw.trim();
+        if (!VALID_INT_REGEX.test(trimmed)) return null;
+        const n = Number.parseInt(trimmed, 10);
+        return n >= 1 && n <= 100 ? n : null;
+      }
+
+      function updateInputUI(rejectedChar = false) {
+        const raw = numberInput.value;
+        clearBtn.classList.toggle('is-visible', raw.length > 0);
+
+        if (raw.length === 0) {
+          inputWell.classList.remove('is-error');
+          dialFrame.classList.remove('is-locked');
+          dialKicker.textContent = 'READY';
+          dialNum.textContent = '100';
+          dialCaption.textContent = 'CANDIDATE SETS';
+          revealBtn.disabled = true;
+
+          if (rejectedChar) {
+            inputMsg.textContent = '⚠ 1부터 100 사이의 정수만 입력할 수 있습니다.';
+            inputMsg.className = 'input-msg is-error';
+          } else {
+            inputMsg.textContent = '세션당 한 번의 직감만 공개됩니다.';
+            inputMsg.className = 'input-msg';
+          }
+          return;
+        }
+
+        const num = parseSelection(raw);
+        if (num !== null) {
+          const vis = formatVisualNum(num);
+          const deg = (num / 100) * 360;
+
+          inputWell.classList.remove('is-error');
+          dialFrame.classList.add('is-locked');
+          dialPointer.style.transform = `rotate(${deg}deg)`;
+          dialKicker.textContent = 'SELECTED';
+          dialNum.textContent = vis;
+          dialCaption.textContent = `SET ${formatCoord3(num)} / 100`;
+          revealBtn.disabled = false;
+
+          inputMsg.textContent = rejectedChar
+            ? `숫자만 입력 가능합니다. ${vis}번 조합을 확인할 수 있습니다.`
+            : `${vis}번 후보의 봉인을 해제할 준비가 되었습니다.`;
+          inputMsg.className = 'input-msg is-ready';
+        } else {
+          inputWell.classList.add('is-error');
+          dialFrame.classList.remove('is-locked');
+          dialKicker.textContent = 'INVALID';
+          dialNum.textContent = '100';
+          dialCaption.textContent = '01 — 100 ONLY';
+          revealBtn.disabled = true;
+
+          inputMsg.textContent = '⚠ 01부터 100 사이의 숫자만 선택할 수 있습니다.';
+          inputMsg.className = 'input-msg is-error';
+        }
+      }
+
+      /* =======================================================================
+         7. REVEAL FLOW & RESULT RENDERING
+         ======================================================================= */
+      async function requestSelectedPackage(selection) {
+        if (appState.mode === 'server' && appState.sessionToken) {
+          const res = await fetch('/api/reveal', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sessionToken: appState.sessionToken,
+              selection
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.message || '조합을 불러오지 못했습니다.');
+          }
+          return data.package;
+        }
+
+        // Local mode with identical one-selection lock enforcement
+        if (appState.lockedSelection !== null && appState.lockedSelection !== selection) {
+          throw new Error('현재 세션에서는 이미 번호가 확정되었습니다. 새로운 100개 조합을 생성해 주세요.');
+        }
+        appState.lockedSelection = selection;
+        return appState.localPool[selection - 1];
+      }
+
+      function renderResult(pkg) {
+        appState.lockedSelection = pkg.number;
+        appState.revealedPackage = pkg;
+
+        resultCoord.innerHTML = `${formatCoord3(pkg.number)}<span class="denom">/ 100</span>`;
+
+        // Lotto 6/45 Medals
+        const lottoFrag = document.createDocumentFragment();
+        pkg.lotto.forEach((numStr) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lotto-medal';
+          btn.setAttribute('aria-label', `로또 번호 ${numStr} 복사`);
+          btn.innerHTML = `<span>${numStr}</span>`;
+          btn.addEventListener('click', () => copyToClipboard(numStr, `로또 번호 ${numStr}이(가) 복사되었습니다`));
+          lottoFrag.appendChild(btn);
+        });
+        lottoContainer.replaceChildren(lottoFrag);
+
+        // Pension Lottery 720+ (01 | 3조 | 038291)
+        const pensionFrag = document.createDocumentFragment();
+        pkg.pension.forEach((item, idx) => {
+          const setNo = String(idx + 1).padStart(2, '0');
+          const groupLabel = `${item.group}조`;
+          const sixDigits = String(item.number).padStart(6, '0');
+
+          const row = document.createElement('div');
+          row.className = 'pension-row';
+
+          const setEl = document.createElement('span');
+          setEl.className = 'p-set-no';
+          setEl.textContent = setNo;
+
+          const groupEl = document.createElement('span');
+          groupEl.className = 'p-group-badge';
+          groupEl.textContent = groupLabel;
+
+          const digitsEl = document.createElement('div');
+          digitsEl.className = 'p-digits';
+          digitsEl.setAttribute('aria-label', `연금복권 ${setNo}번 세트 ${groupLabel} ${sixDigits}`);
+          for (let c = 0; c < sixDigits.length; c++) {
+            const tile = document.createElement('span');
+            tile.className = 'p-digit';
+            tile.textContent = sixDigits[c];
+            digitsEl.appendChild(tile);
+          }
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'p-copy-btn';
+          copyBtn.setAttribute('aria-label', `연금복권 ${setNo}번 세트 (${groupLabel} ${sixDigits}) 복사`);
+          copyBtn.title = `${setNo}번 세트 복사`;
+          copyBtn.innerHTML = COPY_SVG;
+          copyBtn.addEventListener('click', () => {
+            copyToClipboard(`${groupLabel} ${sixDigits}`, `연금복권 ${setNo}번 세트가 복사되었습니다`);
+          });
+
+          row.append(setEl, groupEl, digitsEl, copyBtn);
+          pensionFrag.appendChild(row);
+        });
+        pensionContainer.replaceChildren(pensionFrag);
+
+        // Restart subtle stagger animation
+        screenResult.querySelectorAll('.stagger-in').forEach((el) => {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+
+      async function handleRevealSubmit(selection) {
+        if (appState.isRevealing) return;
+        appState.isRevealing = true;
+        revealBtn.disabled = true;
+        numberInput.blur();
+
+        try {
+          const pkgPromise = requestSelectedPackage(selection);
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced) {
+            const pkg = await pkgPromise;
+            renderResult(pkg);
+            showScreen('result');
+            appState.isRevealing = false;
+            return;
+          }
+
+          const coord3 = formatCoord3(selection);
+          revealVal.textContent = coord3;
+          revealStatus.textContent = `ALIGNING COORDINATE ${coord3} / 100`;
+
+          revealOverlay.setAttribute('aria-hidden', 'false');
+          revealOverlay.classList.remove('is-active');
+          void revealOverlay.offsetWidth;
+          revealOverlay.classList.add('is-active');
+
+          const waitMin = new Promise((r) => setTimeout(r, 980));
+          setTimeout(() => {
+            revealStatus.textContent = 'ORACLE REVEALED';
+          }, 680);
+
+          const [pkg] = await Promise.all([pkgPromise, waitMin]);
+
+          renderResult(pkg);
+          showScreen('result');
+
+          setTimeout(() => {
+            revealOverlay.classList.remove('is-active');
+            revealOverlay.setAttribute('aria-hidden', 'true');
+            appState.isRevealing = false;
+          }, 220);
+        } catch (err) {
+          revealOverlay.classList.remove('is-active');
+          revealOverlay.setAttribute('aria-hidden', 'true');
+          appState.isRevealing = false;
+          revealBtn.disabled = false;
+          inputMsg.textContent = `⚠ ${err.message}`;
+          inputMsg.className = 'input-msg is-error';
+          showToast(err.message);
+        }
+      }
+
+      /* =======================================================================
+         8. COPY FORMATTERS & TEMPORARY TOAST
+         ======================================================================= */
+      function showToast(message = '번호가 복사되었습니다') {
+        toastMsg.textContent = message;
+        toastEl.setAttribute('aria-hidden', 'false');
+        toastEl.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+          toastEl.setAttribute('aria-hidden', 'true');
+        }, 2100);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      async function copyToClipboard(text, message = '번호가 복사되었습니다') {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            fallbackCopy(text);
+          }
+          showToast(message);
+        } catch (_) {
+          try {
+            fallbackCopy(text);
+            showToast(message);
+          } catch (__) {
+            showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+          }
+        }
+      }
+
+      function formatLottoCopy(pkg) {
+        return `LOTTO 6/45\n${pkg.lotto.join(', ')}`;
+      }
+
+      function formatPensionCopy(pkg) {
+        const lines = pkg.pension.map((p) => `${p.group}조 ${String(p.number).padStart(6, '0')}`);
+        return `PENSION LOTTERY 720+\n${lines.join('\n')}`;
+      }
+
+      function formatAllCopy(pkg) {
+        return `[LUCKY ORACLE]\n\n${formatLottoCopy(pkg)}\n\n${formatPensionCopy(pkg)}`;
+      }
+
+      /* =======================================================================
+         9. PART 8: NEARBY LOTTERY STORE MAP (Kakao Maps SDK + /api/stores + Fallback)
+         ======================================================================= */
+      function formatDistance(meters) {
+        if (meters === null || !Number.isFinite(meters)) return '';
+        if (meters < 1000) return `${Math.round(meters)}m`;
+        return `${(meters / 1000).toFixed(1)}km`;
+      }
+
+      function updateExternalMapLinks(keyword = '') {
+        const q = keyword ? `${keyword} 로또판매점` : '로또판매점';
+        extKakaoLink.href = `https://map.kakao.com/link/search/${encodeURIComponent(q)}`;
+        extNaverLink.href = `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+      }
+
+      function setMapOverlay({ visible, loading = false, title = '', desc = '', showFallbackLinks = false, query = '' }) {
+        mapOverlayState.classList.toggle('is-hidden', !visible);
+        mapSpinner.style.display = loading ? 'block' : 'none';
+        mapStateTitle.textContent = title;
+        mapStateDesc.textContent = desc;
+
+        if (showFallbackLinks) {
+          const q = query ? `${query} 로또판매점` : '로또판매점';
+          mapFallbackActions.innerHTML = `
+            <a href="https://map.kakao.com/link/search/${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" class="ext-link-pill">카카오맵 검색 ↗</a>
+            <a href="https://map.naver.com/p/search/${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" class="ext-link-pill">네이버지도 검색 ↗</a>
+            <a href="https://www.dhlottery.co.kr/prchsplcsrch/home" target="_blank" rel="noopener noreferrer" class="ext-link-pill">동행복권 공식 검색 ↗</a>
+          `;
+        } else {
+          mapFallbackActions.innerHTML = '';
+        }
+      }
+
+      function loadKakaoMapsSdk(jsKey) {
+        return new Promise((resolve, reject) => {
+          if (appState.map.sdkLoaded && window.kakao && window.kakao.maps) {
+            resolve();
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(jsKey)}&autoload=false`;
+          script.async = true;
+          script.onload = () => {
+            if (window.kakao && window.kakao.maps) {
+              window.kakao.maps.load(() => {
+                appState.map.sdkLoaded = true;
+                resolve();
+              });
+            } else {
+              reject(new Error('Kakao Maps SDK 초기화 실패'));
+            }
+          };
+          script.onerror = () => reject(new Error('Kakao Maps SDK 로드 실패'));
+          document.head.appendChild(script);
+        });
+      }
+
+      function clearMapMarkers() {
+        appState.map.markers.forEach((m) => m.marker.setMap(null));
+        appState.map.markers = [];
+        if (appState.map.userMarker) {
+          appState.map.userMarker.setMap(null);
+          appState.map.userMarker = null;
+        }
+        if (appState.map.infoWindow) {
+          appState.map.infoWindow.close();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function selectStoreOnMap(storeId) {
+        appState.map.selectedStoreId = storeId;
+
+        storeListEl.querySelectorAll('.store-card').forEach((card) => {
+          card.classList.toggle('is-selected', card.dataset.storeId === storeId);
+        });
+
+        const entry = appState.map.markers.find((m) => m.id === storeId);
+        if (entry && appState.map.instance && window.kakao?.maps) {
+          const pos = new window.kakao.maps.LatLng(entry.store.lat, entry.store.lng);
+          appState.map.instance.panTo(pos);
+
+          if (!appState.map.infoWindow) {
+            appState.map.infoWindow = new window.kakao.maps.InfoWindow({ zIndex: 5 });
+          }
+          const distStr = entry.store.distance !== null ? ` · ${formatDistance(entry.store.distance)}` : '';
+          appState.map.infoWindow.setContent(`
+            <div style="padding:8px 11px;font-family:Pretendard,sans-serif;color:#111;font-size:12px;line-height:1.4;min-width:160px;">
+              <div style="font-weight:600;">${escapeHtml(entry.store.name)}</div>
+              <div style="color:#555;font-size:11px;margin-top:2px;">${escapeHtml(entry.store.address)}${escapeHtml(distStr)}</div>
+            </div>
+          `);
+          appState.map.infoWindow.open(appState.map.instance, entry.marker);
+        }
+      }
+
+      function renderKakaoMapAndMarkers(stores, centerCoords) {
+        if (!window.kakao?.maps) return;
+        const container = document.getElementById('kakao-map');
+        const fallbackCenter = stores[0] ? { lat: stores[0].lat, lng: stores[0].lng } : { lat: 37.5665, lng: 126.978 };
+        const center = centerCoords || fallbackCenter;
+        const centerLatLng = new window.kakao.maps.LatLng(center.lat, center.lng);
+
+        if (!appState.map.instance) {
+          appState.map.instance = new window.kakao.maps.Map(container, {
+            center: centerLatLng,
+            level: 5
+          });
+        } else {
+          appState.map.instance.relayout();
+          appState.map.instance.setCenter(centerLatLng);
+        }
+
+        clearMapMarkers();
+
+        const bounds = new window.kakao.maps.LatLngBounds();
+
+        if (centerCoords) {
+          bounds.extend(centerLatLng);
+          appState.map.userMarker = new window.kakao.maps.CustomOverlay({
+            position: centerLatLng,
+            content: '<div style="width:14px;height:14px;border-radius:50%;background:#E5D2A4;border:3px solid #080A10;box-shadow:0 0 12px rgba(200,171,112,0.9);"></div>',
+            yAnchor: 0.5
+          });
+          appState.map.userMarker.setMap(appState.map.instance);
+        }
+
+        stores.forEach((store) => {
+          const pos = new window.kakao.maps.LatLng(store.lat, store.lng);
+          bounds.extend(pos);
+          const marker = new window.kakao.maps.Marker({
+            map: appState.map.instance,
+            position: pos,
+            title: store.name
+          });
+          window.kakao.maps.event.addListener(marker, 'click', () => {
+            selectStoreOnMap(store.id);
+            const card = storeListEl.querySelector(`[data-store-id="${CSS.escape(store.id)}"]`);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          appState.map.markers.push({ id: store.id, marker, store });
+        });
+
+        if (stores.length > 0) {
+          appState.map.instance.setBounds(bounds);
+        }
+      }
+
+      function renderStoreList(stores) {
+        if (!stores || stores.length === 0) {
+          storeListEl.innerHTML = `
+            <div class="store-card" style="cursor:default;text-align:center;">
+              <p class="store-name" style="margin-bottom:6px;">검색 반경 내 판매점을 찾지 못했습니다</p>
+              <p class="store-addr">검색 반경을 5km · 10km · 20km로 넓히거나 지역명을 직접 입력해 보세요.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        stores.forEach((store) => {
+          const card = document.createElement('article');
+          card.className = 'store-card';
+          card.dataset.storeId = store.id;
+          card.tabIndex = 0;
+
+          const distText = formatDistance(store.distance);
+          const phoneHtml = store.phone
+            ? `<p class="store-phone">TEL ${escapeHtml(store.phone)}</p>`
+            : '';
+
+          card.innerHTML = `
+            <div class="store-head">
+              <h3 class="store-name">${escapeHtml(store.name)}</h3>
+              ${distText ? `<span class="store-dist">${escapeHtml(distText)}</span>` : ''}
+            </div>
+            <p class="store-addr">${escapeHtml(store.address || store.jibunAddress)}</p>
+            ${phoneHtml}
+            <div class="store-tag-row">
+              <span class="store-source-tag">지도 검색 결과 · 취급 복권 별도 확인</span>
+              <div class="store-links">
+                <a href="${escapeHtml(store.placeUrl)}" target="_blank" rel="noopener noreferrer" class="store-mini-link">상세보기 ↗</a>
+                <a href="${escapeHtml(store.directionsUrl)}" target="_blank" rel="noopener noreferrer" class="store-mini-link">길찾기 ↗</a>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            selectStoreOnMap(store.id);
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectStoreOnMap(store.id);
+            }
+          });
+
+          frag.appendChild(card);
+        });
+
+        storeListEl.replaceChildren(frag);
+      }
+
+      async function fetchStoresAndRender({ lat, lng, radius, query } = {}) {
+        const isKeyword = Boolean(query && query.trim());
+        updateExternalMapLinks(isKeyword ? query.trim() : '');
+
+        if (!appState.config.kakaoRestEnabled) {
+          locStatusPill.textContent = 'EXTERNAL MAP MODE';
+          setMapOverlay({
+            visible: true,
+            loading: false,
+            title: '지도 API 키가 아직 연결되지 않았습니다',
+            desc: 'Vercel 환경변수(KAKAO_REST_API_KEY, KAKAO_MAP_JS_KEY) 설정 전에도 아래 외부 지도와 동행복권 공식 검색을 바로 이용할 수 있습니다.',
+            showFallbackLinks: true,
+            query: isKeyword ? query.trim() : ''
+          });
+          storeListEl.innerHTML = `
+            <div class="store-card" style="cursor:default;">
+              <p class="store-name" style="margin-bottom:6px;">외부 지도로 바로 탐색하기</p>
+              <p class="store-addr">상단에 지역명을 입력하고 검색을 누르면 해당 지역 기준으로 카카오맵·네이버지도 링크가 갱신됩니다.</p>
+            </div>
+          `;
+          return;
+        }
+
+        setMapOverlay({
+          visible: true,
+          loading: true,
+          title: isKeyword ? `'${query.trim()}' 주변 판매점 검색 중` : `반경 ${radius / 1000}km 내 판매점 검색 중`,
+          desc: '거리순으로 가까운 복권 판매점을 불러오고 있습니다.'
+        });
+
+        try {
+          const qs = isKeyword
+            ? `query=${encodeURIComponent(query.trim())}`
+            : `lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}&radius=${encodeURIComponent(radius)}`;
+
+          const res = await fetch(`/api/stores?${qs}`, { cache: 'no-store' });
+          const data = await res.json();
+
+          if (!res.ok || !data.ok) {
+            throw new Error(data.message || '판매점 검색에 실패했습니다.');
+          }
+
+          appState.map.stores = data.stores || [];
+          renderStoreList(appState.map.stores);
+
+          if (appState.config.kakaoMapEnabled && appState.config.kakaoMapJsKey) {
+            try {
+              await loadKakaoMapsSdk(appState.config.kakaoMapJsKey);
+              setMapOverlay({ visible: false });
+              renderKakaoMapAndMarkers(
+                appState.map.stores,
+                isKeyword ? null : { lat, lng }
+              );
+              locStatusPill.textContent = isKeyword
+                ? `QUERY · ${appState.map.stores.length} SPOTS`
+                : `RADIUS ${radius / 1000}KM · ${appState.map.stores.length} SPOTS`;
+              return;
+            } catch (_) {
+              // SDK failed but store list succeeded
+            }
+          }
+
+          locStatusPill.textContent = `${appState.map.stores.length} SPOTS FOUND`;
+          setMapOverlay({
+            visible: true,
+            loading: false,
+            title: `주변 판매점 ${appState.map.stores.length}곳을 찾았습니다`,
+            desc: '지도 SDK를 표시할 수 없어 리스트와 외부 지도 링크로 안내합니다. 각 판매점의 상세보기·길찾기를 이용해 보세요.',
+            showFallbackLinks: true,
+            query: isKeyword ? query.trim() : ''
+          });
+        } catch (err) {
+          locStatusPill.textContent = 'SEARCH FALLBACK';
+          setMapOverlay({
+            visible: true,
+            loading: false,
+            title: '지도 검색을 완료할 수 없습니다',
+            desc: `${err.message} 아래 외부 지도에서 바로 검색하실 수 있습니다.`,
+            showFallbackLinks: true,
+            query: isKeyword ? query.trim() : ''
+          });
+        }
+      }
+
+      function requestLocationAndSearch() {
+        if (!navigator.geolocation) {
+          locStatusPill.textContent = 'GPS UNAVAILABLE';
+          setMapOverlay({
+            visible: true,
+            loading: false,
+            title: '위치 정보를 지원하지 않는 브라우저입니다',
+            desc: '상단 검색창에 지역명(예: 여의도, 강남역)을 입력하거나 아래 외부 지도를 이용해 주세요.',
+            showFallbackLinks: true
+          });
+          return;
+        }
+
+        locStatusPill.textContent = 'LOCATING...';
+        setMapOverlay({
+          visible: true,
+          loading: true,
+          title: '현재 위치를 확인하고 있습니다',
+          desc: '브라우저 위치 권한 팝업이 표시되면 허용을 선택해 주세요.'
+        });
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const coords = {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            };
+            appState.map.currentCoords = coords;
+            fetchStoresAndRender({
+              lat: coords.lat,
+              lng: coords.lng,
+              radius: appState.map.currentRadius
+            });
+          },
+          () => {
+            locStatusPill.textContent = 'PERMISSION DENIED';
+            setMapOverlay({
+              visible: true,
+              loading: false,
+              title: '위치 권한이 허용되지 않았습니다',
+              desc: '상단 검색창에 원하시는 지역명을 입력해 검색하거나, 아래 외부 지도에서 주변 판매점을 찾아보세요.',
+              showFallbackLinks: true
+            });
+          },
+          { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
+        );
+      }
+
+      /* =======================================================================
+         10. LIGHTWEIGHT AMBIENT STARFIELD
+         ======================================================================= */
+      function initStarfield() {
+        const canvas = document.getElementById('starfield-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0, height = 0, particles = [], rafId = null;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(30, Math.max(16, Math.floor((width * height) / 30000)));
+          particles = Array.from({ length: count }, (_, idx) => ({
+            x: (browserRandomInt(0, 1000) / 1000) * width,
+            y: (browserRandomInt(0, 1000) / 1000) * height,
+            r: idx % 5 === 0 ? 1.25 : 0.8,
+            baseAlpha: idx % 4 === 0 ? 0.36 : 0.2,
+            phase: browserRandomInt(0, 628) / 100,
+            speed: 0.007 + browserRandomInt(1, 8) / 1000,
+            driftY: -0.035 - browserRandomInt(1, 6) / 100,
+            isGold: idx % 3 === 0
+          }));
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of particles) {
+            if (!prefersReduced) {
+              p.phase += p.speed;
+              p.y += p.driftY;
+              if (p.y < -6) p.y = height + 6;
+            }
+            const a = p.baseAlpha * (0.6 + 0.4 * Math.sin(p.phase));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.isGold
+              ? `rgba(229, 210, 164, ${a.toFixed(3)})`
+              : `rgba(242, 239, 232, ${(a * 0.85).toFixed(3)})`;
+            ctx.fill();
+          }
+          if (!prefersReduced && !document.hidden) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        resize();
+        tick();
+        window.addEventListener('resize', () => { resize(); if (prefersReduced) tick(); });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          else if (!document.hidden && !prefersReduced && !rafId) { rafId = requestAnimationFrame(tick); }
+        });
+      }
+
+      /* =======================================================================
+         11. EVENT LISTENERS & BOOTSTRAP
+         ======================================================================= */
+      numberInput.addEventListener('input', () => {
+        const before = numberInput.value;
+        const cleaned = before.replace(/[^0-9]/g, '').slice(0, 3);
+        const rejected = before !== cleaned;
+        if (rejected) numberInput.value = cleaned;
+        updateInputUI(rejected);
+      });
+
+      numberInput.addEventListener('blur', () => {
+        const num = parseSelection(numberInput.value);
+        if (num !== null) numberInput.value = formatVisualNum(num);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        numberInput.value = '';
+        updateInputUI(false);
+        numberInput.focus();
+      });
+
+      selectionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const num = parseSelection(numberInput.value);
+        if (num === null) {
+          updateInputUI(false);
+          return;
+        }
+        numberInput.value = formatVisualNum(num);
+        handleRevealSubmit(num);
+      });
+
+      copyLottoBtn.addEventListener('click', () => {
+        if (appState.revealedPackage) {
+          copyToClipboard(formatLottoCopy(appState.revealedPackage), '로또 6/45 번호가 복사되었습니다');
+        }
+      });
+
+      copyPensionBtn.addEventListener('click', () => {
+        if (appState.revealedPackage) {
+          copyToClipboard(formatPensionCopy(appState.revealedPackage), '연금복권 5세트가 복사되었습니다');
+        }
+      });
+
+      copyAllBtn.addEventListener('click', () => {
+        if (appState.revealedPackage) {
+          copyToClipboard(formatAllCopy(appState.revealedPackage), '전체 조합이 복사되었습니다');
+        }
+      });
+
+      newSessionBtn.addEventListener('click', () => {
+        createNewSession(true);
+      });
+
+      openMapBtn.addEventListener('click', () => {
+        showScreen('map');
+        requestLocationAndSearch();
+      });
+
+      backToResultBtn.addEventListener('click', () => {
+        showScreen('result');
+      });
+
+      gpsRetryBtn.addEventListener('click', () => {
+        regionInput.value = '';
+        requestLocationAndSearch();
+      });
+
+      radiusPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          radiusPills.forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          appState.map.currentRadius = Number(pill.dataset.radius) || 3000;
+          if (appState.map.currentCoords) {
+            fetchStoresAndRender({
+              lat: appState.map.currentCoords.lat,
+              lng: appState.map.currentCoords.lng,
+              radius: appState.map.currentRadius
+            });
+          } else {
+            requestLocationAndSearch();
+          }
+        });
+      });
+
+      regionSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = regionInput.value.trim();
+        if (!q) {
+          showToast('검색할 지역명을 입력해 주세요');
+          regionInput.focus();
+          return;
+        }
+        fetchStoresAndRender({ query: q });
+      });
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        buildDialTicks();
+        initStarfield();
+        await loadConfig();
+        await createNewSession(false);
+      });
+
+      // Discard old session if browser restores page from bfcache
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          createNewSession(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
