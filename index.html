@@ -7,61 +7,64 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <title>LUCKY ORACLE — 오늘의 행운을 점지합니다</title>
-  <meta name="description" content="로또 6/45 1세트와 연금복권 720+ 5세트를 즉석에서 무작위로 추천하는 모바일 웹 서비스, LUCKY ORACLE." />
-  <meta name="theme-color" content="#070B14" />
+  <title>LUCKY ORACLE — THE PRIVATE NUMBER RITUAL</title>
+  <meta name="description" content="100개의 독립적인 후보 조합 중 당신의 직감이 가리키는 단 하나의 조합을 공개하는 프라이빗 넘버 리추얼, LUCKY ORACLE." />
+  <meta name="theme-color" content="#080A10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="LUCKY ORACLE" />
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23D6BE8A' stroke-width='1.5' stroke-opacity='0.6'/%3E%3Cpath d='M32 10 L35 29 L54 32 L35 35 L32 54 L29 35 L10 32 L29 29 Z' fill='%23D6BE8A'/%3E%3C/svg%3E" />
+  <!-- Inline Precision Observatory Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080A10'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23C8AB70' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23777092' stroke-width='0.9' stroke-dasharray='2 4'/%3E%3Cpath d='M32 11 L34.8 29.2 L53 32 L34.8 34.8 L32 53 L29.2 34.8 L11 32 L29.2 29.2 Z' fill='%23E5D2A4'/%3E%3C/svg%3E" />
 
   <!-- Minimal Inline PWA Manifest -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LUCKY%20ORACLE%22%2C%22short_name%22%3A%22LUCKY%20ORACLE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070B14%22%2C%22theme_color%22%3A%22%23070B14%22%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LUCKY%20ORACLE%22%2C%22short_name%22%3A%22LUCKY%20ORACLE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23080A10%22%2C%22theme_color%22%3A%22%23080A10%22%7D" />
 
-  <!-- Typography: Refined Display Serif, Korean Sans/Serif, Tabular Numerals -->
+  <!-- Typography: Editorial Serif + Pretendard + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS — Midnight Navy & Champagne Gold Celestial Palette
+       1. DESIGN TOKENS — LUCKY ORACLE 2.0 (Luxury Celestial × Private Observatory)
        ========================================================================= */
     :root {
-      --bg-base: #070B14;
-      --bg-elevated: #0C1322;
-      --bg-card: rgba(13, 21, 38, 0.72);
-      --bg-tile: rgba(7, 11, 20, 0.68);
-      --bg-orb: radial-gradient(circle at 32% 28%, rgba(28, 41, 68, 0.95) 0%, rgba(11, 18, 34, 0.98) 72%, rgba(7, 11, 20, 1) 100%);
+      --bg-base: #080A10;
+      --bg-secondary: #101522;
+      --bg-card: #151B28;
+      --bg-card-glass: rgba(21, 27, 40, 0.78);
+      --bg-well: rgba(8, 10, 16, 0.72);
 
-      --gold-primary: #D6BE8A;
-      --gold-soft: rgba(214, 190, 138, 0.65);
-      --gold-line: rgba(214, 190, 138, 0.22);
-      --gold-line-strong: rgba(214, 190, 138, 0.48);
-      --gold-glow: rgba(214, 190, 138, 0.14);
+      --gold-main: #C8AB70;
+      --gold-bright: #E5D2A4;
+      --gold-line: rgba(200, 171, 112, 0.24);
+      --gold-line-strong: rgba(200, 171, 112, 0.52);
+      --gold-glow: rgba(200, 171, 112, 0.14);
 
-      --text-ivory: #F4EFE6;
-      --text-secondary: #B8B0A2;
-      --text-muted: #7C776E;
+      --text-primary: #F2EFE8;
+      --text-secondary: #9299A8;
+      --accent-sub: #777092;
+      --accent-sub-line: rgba(119, 112, 146, 0.32);
 
-      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --danger-soft: #D98A8A;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-kr-serif: 'Noto Serif KR', 'AppleMyungjo', serif;
-      --font-kr-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      --font-num: 'Outfit', 'Pretendard Variable', -apple-system, sans-serif;
+      --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --radius-card: 18px;
-      --radius-row: 12px;
-      --radius-tile: 8px;
+      --radius-card: 20px;
+      --radius-inner: 14px;
       --radius-btn: 14px;
+      --radius-tile: 8px;
 
-      --transition-smooth: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* =========================================================================
-       2. RESET & BASE LAYOUT
+       2. RESET & BASE CANVAS
        ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -72,8 +75,8 @@
 
     html {
       background-color: var(--bg-base);
-      color: var(--text-ivory);
-      font-family: var(--font-kr-sans);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -84,22 +87,23 @@
       min-height: 100dvh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(26, 42, 74, 0.62) 0%, rgba(7, 11, 20, 0) 70%),
-        radial-gradient(circle at 50% 100%, rgba(214, 190, 138, 0.045) 0%, rgba(7, 11, 20, 0) 55%);
+        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(16, 21, 34, 0.92) 0%, rgba(8, 10, 16, 0) 70%),
+        radial-gradient(circle at 82% 18%, rgba(119, 112, 146, 0.08) 0%, rgba(8, 10, 16, 0) 44%),
+        radial-gradient(circle at 18% 84%, rgba(200, 171, 112, 0.055) 0%, rgba(8, 10, 16, 0) 46%);
       display: flex;
       justify-content: center;
       overflow-x: hidden;
       position: relative;
       padding:
-        max(20px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-top))
         16px
         max(28px, env(safe-area-inset-bottom));
     }
 
     /* =========================================================================
-       3. SUBTLE CELESTIAL BACKGROUND GEOMETRY
+       3. AMBIENT OBSERVATORY LAYER (Particles + Orbital Grid)
        ========================================================================= */
-    .celestial-backdrop {
+    .observatory-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -107,222 +111,854 @@
       z-index: 0;
     }
 
-    .celestial-backdrop svg {
+    #starfield-canvas {
       position: absolute;
-      top: -110px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.65;
+    }
+
+    .orbital-backdrop-svg {
+      position: absolute;
+      top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(620px, 145vw);
+      width: min(680px, 160vw);
       height: auto;
-      opacity: 0.42;
+      opacity: 0.45;
+    }
+
+    .orbit-slow-cw {
+      transform-origin: 320px 320px;
+      animation: rotateCW 120s linear infinite;
+    }
+
+    .orbit-slow-ccw {
+      transform-origin: 320px 320px;
+      animation: rotateCCW 160s linear infinite;
+    }
+
+    @keyframes rotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
     }
 
     /* =========================================================================
-       4. MAIN CONTAINER (Mobile-First Column)
+       4. MAIN APPLICATION SHELL
        ========================================================================= */
-    .oracle-shell {
+    .oracle-app {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 452px;
       display: flex;
       flex-direction: column;
       gap: 16px;
       margin: 0 auto;
     }
 
-    /* =========================================================================
-       5. HEADER — Emblem, Service Name & Oracle Copy
-       ========================================================================= */
-    .oracle-header {
+    /* Top Instrument Status Bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 6px;
+      border-bottom: 1px solid rgba(119, 112, 146, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--gold-main);
+      box-shadow: 0 0 8px rgba(200, 171, 112, 0.75);
+      animation: subtlePulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .status-right {
+      color: var(--accent-sub);
+    }
+
+    /* Brand Header */
+    .brand-header {
       text-align: center;
-      padding: 6px 8px 4px;
+      padding: 4px 6px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .oracle-emblem {
-      width: 44px;
-      height: 44px;
-      margin-bottom: 10px;
-      color: var(--gold-primary);
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 8px;
+      color: var(--gold-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 0 12px rgba(214, 190, 138, 0.25));
+      filter: drop-shadow(0 0 10px rgba(200, 171, 112, 0.25));
     }
 
-    .oracle-brand {
-      font-family: var(--font-display);
-      font-size: 0.875rem;
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 5.4vw, 1.68rem);
       font-weight: 500;
-      letter-spacing: 0.34em;
-      text-indent: 0.34em;
-      color: var(--gold-primary);
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+      color: var(--gold-bright);
+      line-height: 1.15;
     }
 
-    .oracle-headline {
-      font-family: var(--font-kr-serif);
-      font-size: clamp(1.3rem, 5.2vw, 1.55rem);
+    .brand-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
       font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.38;
-      color: var(--text-ivory);
-      margin-bottom: 6px;
-      word-break: keep-all;
-    }
-
-    .oracle-subcopy {
-      font-size: 0.8125rem;
-      font-weight: 300;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-
-    /* Hairline Celestial Divider */
-    .celestial-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      margin-top: 14px;
-    }
-
-    .celestial-divider::before,
-    .celestial-divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      max-width: 72px;
-      background: linear-gradient(90deg, transparent, var(--gold-line-strong), transparent);
-    }
-
-    .celestial-divider .dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background-color: var(--gold-primary);
-      opacity: 0.7;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-top: 5px;
     }
 
     /* =========================================================================
-       6. SHARED SECTION CARD DESIGN
+       5. STAGE VISIBILITY & TRANSITIONS
        ========================================================================= */
-    .oracle-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--gold-line);
-      border-radius: var(--radius-card);
-      padding: 18px 16px 20px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(214, 190, 138, 0.12);
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
     }
 
-    .card-header {
+    .stage.is-hidden {
+      display: none;
+    }
+
+    /* =========================================================================
+       6. STAGE 1 & 2: OBSERVATORY DIAL & NUMBER SELECTION
+       ========================================================================= */
+    .hero-copy {
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(1.16rem, 4.7vw, 1.36rem);
+      font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      word-break: keep-all;
+      margin-bottom: 7px;
+    }
+
+    .hero-subcopy {
+      font-size: 0.83rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    /* Precision Observatory Dial */
+    .dial-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .dial-frame {
+      position: relative;
+      width: min(214px, 58vw);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-halo {
+      position: absolute;
+      inset: 16%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 171, 112, 0.14) 0%, rgba(119, 112, 146, 0.06) 48%, rgba(8, 10, 16, 0) 74%);
+      transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+
+    .dial-frame.is-locked .dial-halo {
+      transform: scale(1.14);
+      background: radial-gradient(circle, rgba(229, 210, 164, 0.22) 0%, rgba(200, 171, 112, 0.08) 52%, rgba(8, 10, 16, 0) 76%);
+    }
+
+    .dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .dial-ring-spin {
+      transform-origin: 120px 120px;
+      animation: rotateCW 72s linear infinite;
+    }
+
+    .dial-pointer-group {
+      transform-origin: 120px 120px;
+      transition: transform 0.55s var(--ease-out), opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .dial-frame.is-locked .dial-pointer-group {
+      opacity: 1;
+    }
+
+    .dial-readout {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    .dial-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .dial-frame.is-locked .dial-kicker {
+      color: var(--gold-main);
+    }
+
+    .dial-number {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 11.5vw, 3.55rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--gold-bright);
+      text-shadow: 0 0 26px rgba(200, 171, 112, 0.25);
+      transition: transform 0.28s var(--ease-out), color 0.28s ease;
+    }
+
+    .dial-frame.is-locked .dial-number {
+      font-family: var(--font-mono);
+      font-size: clamp(2.35rem, 9.5vw, 2.85rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .dial-caption {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* Selection Card */
+    .oracle-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(21, 27, 40, 0.88) 0%, rgba(16, 21, 34, 0.84) 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-card);
+      padding: 20px 18px 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(229, 210, 164, 0.1);
+    }
+
+    .select-prompt {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .select-prompt-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .select-prompt-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* Large Numeric Input Well */
+    .input-well {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-well);
+      border: 1px solid rgba(200, 171, 112, 0.3);
+      border-radius: var(--radius-inner);
+      height: 76px;
+      margin-bottom: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .input-well:focus-within {
+      border-color: var(--gold-bright);
+      background: rgba(8, 10, 16, 0.92);
+      box-shadow: 0 0 0 3px rgba(200, 171, 112, 0.13), 0 0 26px rgba(200, 171, 112, 0.12);
+    }
+
+    .input-well.is-invalid {
+      border-color: rgba(217, 138, 138, 0.65);
+      box-shadow: 0 0 0 3px rgba(217, 138, 138, 0.12);
+    }
+
+    .input-corner {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: rgba(200, 171, 112, 0.55);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .input-corner.tl { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+    .input-corner.tr { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+    .input-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 1px 1px; }
+    .input-corner.br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+    .number-input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 2.25rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      color: var(--gold-bright);
+      caret-color: var(--gold-main);
+      padding: 0 44px;
+    }
+
+    .number-input::placeholder {
+      color: rgba(146, 153, 168, 0.34);
+      font-size: 1.45rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+    }
+
+    .input-clear-btn {
+      position: absolute;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(146, 153, 168, 0.22);
+      background: rgba(21, 27, 40, 0.8);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .input-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .input-clear-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--gold-line-strong);
+    }
+
+    .input-feedback {
+      min-height: 20px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .input-feedback.is-error {
+      color: var(--danger-soft);
+    }
+
+    .input-feedback.is-ready {
+      color: var(--gold-main);
+    }
+
+    /* Primary CTA Button */
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--gold-main);
+      background: linear-gradient(180deg, rgba(200, 171, 112, 0.24) 0%, rgba(200, 171, 112, 0.1) 100%);
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.42),
+        0 0 24px rgba(200, 171, 112, 0.14),
+        inset 0 1px 0 rgba(229, 210, 164, 0.26);
+      transition: background 0.25s var(--ease-out), border-color 0.25s ease, transform 0.15s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, rgba(229, 210, 164, 0.3) 0%, rgba(200, 171, 112, 0.16) 100%);
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.48),
+        0 0 30px rgba(200, 171, 112, 0.24);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      border-color: rgba(146, 153, 168, 0.2);
+      background: rgba(16, 21, 34, 0.65);
+      color: rgba(146, 153, 168, 0.55);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--gold-line);
+      background: rgba(16, 21, 34, 0.72);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(200, 171, 112, 0.1);
+      border-color: var(--gold-line-strong);
+      color: var(--gold-bright);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary svg,
+    .btn-primary svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. STAGE 3: REVEAL RITUAL OVERLAY (0.8s ~ 1.3s Precision Aperture)
+       ========================================================================= */
+    .reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 21, 34, 0.96) 0%, rgba(8, 10, 16, 0.99) 70%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .reveal-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reveal-rig {
+      position: relative;
+      width: min(270px, 72vw);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reveal-core-glow {
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 210, 164, 0.36) 0%, rgba(200, 171, 112, 0.12) 45%, rgba(8, 10, 16, 0) 72%);
+      opacity: 0;
+      transform: scale(1.65);
+    }
+
+    .reveal-overlay.is-active .reveal-core-glow {
+      animation: gatherLight 1.2s var(--ease-out) forwards;
+    }
+
+    @keyframes gatherLight {
+      0% { opacity: 0; transform: scale(1.85); }
+      45% { opacity: 1; transform: scale(0.88); }
+      80% { opacity: 0.95; transform: scale(1.04); }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+
+    .reveal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .reveal-ring-outer {
+      transform-origin: 140px 140px;
+    }
+
+    .reveal-ring-inner {
+      transform-origin: 140px 140px;
+    }
+
+    .reveal-aperture {
+      transform-origin: 140px 140px;
+    }
+
+    .reveal-overlay.is-active .reveal-ring-outer {
+      animation: alignRingCW 1.15s var(--ease-out) forwards;
+    }
+
+    .reveal-overlay.is-active .reveal-ring-inner {
+      animation: alignRingCCW 1.15s var(--ease-out) forwards;
+    }
+
+    .reveal-overlay.is-active .reveal-aperture {
+      animation: unlockSeal 1.2s var(--ease-out) forwards;
+    }
+
+    @keyframes alignRingCW {
+      0% { transform: rotate(-65deg) scale(0.92); opacity: 0.3; }
+      65% { transform: rotate(25deg) scale(1); opacity: 0.95; }
+      100% { transform: rotate(45deg) scale(1.12); opacity: 0; }
+    }
+
+    @keyframes alignRingCCW {
+      0% { transform: rotate(75deg) scale(1.08); opacity: 0.25; }
+      65% { transform: rotate(-18deg) scale(1); opacity: 0.9; }
+      100% { transform: rotate(-38deg) scale(1.16); opacity: 0; }
+    }
+
+    @keyframes unlockSeal {
+      0% { transform: scale(0.76); opacity: 0.2; }
+      55% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .reveal-number-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .reveal-overlay.is-active .reveal-number-box {
+      animation: revealNumberAnim 1.2s var(--ease-out) forwards;
+    }
+
+    @keyframes revealNumberAnim {
+      0% { opacity: 0; transform: scale(0.9); }
+      22% { opacity: 1; transform: scale(1); }
+      78% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+
+    .reveal-number-value {
+      font-family: var(--font-mono);
+      font-size: clamp(2.8rem, 11vw, 3.6rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+      text-indent: 0.1em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 32px rgba(229, 210, 164, 0.38);
+      line-height: 1;
+    }
+
+    .reveal-number-denom {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .reveal-status-text {
+      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* =========================================================================
+       8. STAGE 4: RESULT VIEW (LOTTO 6/45 + PENSION LOTTERY)
+       ========================================================================= */
+    .selection-banner {
+      text-align: center;
+      padding: 16px 16px 14px;
+      background: linear-gradient(180deg, rgba(21, 27, 40, 0.85) 0%, rgba(16, 21, 34, 0.65) 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .selection-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.65;
+    }
+
+    .banner-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      color: var(--accent-sub);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .banner-tags .sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-main);
+    }
+
+    .selected-coordinate {
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 7.6vw, 2.25rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .selected-coordinate .denom {
+      font-size: 0.6em;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-left: 4px;
+    }
+
+    .banner-copy {
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .reselect-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(119, 112, 146, 0.12);
+      border: 1px solid rgba(119, 112, 146, 0.3);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 7px 13px;
+      min-height: 34px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .reselect-link:hover {
+      color: var(--gold-bright);
+      border-color: var(--gold-line-strong);
+      background: rgba(200, 171, 112, 0.1);
+    }
+
+    .reselect-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+    }
+
+    /* Section Card Headers */
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
       gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .section-title-group {
+    .card-title-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .section-marker {
+    .card-diamond {
       width: 6px;
       height: 6px;
       transform: rotate(45deg);
-      border: 1px solid var(--gold-primary);
-      opacity: 0.85;
+      border: 1px solid var(--gold-main);
       flex-shrink: 0;
     }
 
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
       letter-spacing: 0.18em;
-      color: var(--gold-primary);
+      color: var(--gold-main);
       text-transform: uppercase;
-      line-height: 1;
     }
 
-    .copy-mini-btn {
+    .copy-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(214, 190, 138, 0.06);
+      background: rgba(200, 171, 112, 0.06);
       border: 1px solid var(--gold-line);
       color: var(--text-secondary);
       border-radius: 999px;
-      padding: 6px 11px;
-      min-height: 32px;
-      font-family: var(--font-kr-sans);
+      padding: 6px 12px;
+      min-height: 34px;
+      font-family: var(--font-sans);
       font-size: 0.75rem;
-      font-weight: 400;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 0.15s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    .copy-mini-btn:hover {
-      background: rgba(214, 190, 138, 0.13);
+    .copy-pill-btn:hover {
+      background: rgba(200, 171, 112, 0.14);
       border-color: var(--gold-line-strong);
-      color: var(--text-ivory);
+      color: var(--gold-bright);
     }
 
-    .copy-mini-btn:active {
-      transform: scale(0.96);
+    .copy-pill-btn:active {
+      transform: scale(0.95);
     }
 
-    .copy-mini-btn svg {
+    .copy-pill-btn svg {
       width: 13px;
       height: 13px;
       stroke: currentColor;
-      flex-shrink: 0;
     }
 
-    /* =========================================================================
-       7. LOTTO 6/45 — Primary Hero Combination Orbs
-       ========================================================================= */
+    /* A. LOTTO 6/45 Metallic Medals */
     .lotto-card {
-      border-color: rgba(214, 190, 138, 0.32);
-      background: linear-gradient(180deg, rgba(17, 27, 48, 0.84) 0%, rgba(11, 18, 33, 0.82) 100%);
+      border-color: rgba(200, 171, 112, 0.34);
+      background: linear-gradient(180deg, rgba(24, 31, 47, 0.92) 0%, rgba(16, 21, 34, 0.9) 100%);
     }
 
     .lotto-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(6px, 2.2vw, 11px);
-      align-items: center;
+      gap: clamp(6px, 2vw, 11px);
       justify-items: center;
+      align-items: center;
       padding: 4px 0 2px;
     }
 
-    .lotto-orb {
+    .lotto-medal {
       width: 100%;
-      max-width: 56px;
+      max-width: 58px;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: var(--bg-orb);
-      border: 1px solid rgba(214, 190, 138, 0.45);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(44, 53, 74, 0.95) 0%, rgba(16, 21, 34, 0.98) 65%, rgba(8, 10, 16, 1) 100%);
+      border: 1px solid rgba(200, 171, 112, 0.54);
       box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.45),
-        0 0 18px rgba(214, 190, 138, 0.08),
-        inset 0 1px 2px rgba(244, 239, 230, 0.14);
+        0 8px 18px rgba(0, 0, 0, 0.5),
+        0 0 18px rgba(200, 171, 112, 0.1),
+        inset 0 1px 2px rgba(229, 210, 164, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -330,28 +966,26 @@
       user-select: none;
     }
 
-    .lotto-orb::after {
+    .lotto-medal::after {
       content: "";
       position: absolute;
       inset: 3px;
       border-radius: 50%;
-      border: 1px solid rgba(214, 190, 138, 0.16);
+      border: 1px solid rgba(200, 171, 112, 0.18);
       pointer-events: none;
     }
 
-    .lotto-orb span {
-      font-family: var(--font-num);
-      font-size: clamp(1.05rem, 4.4vw, 1.32rem);
+    .lotto-medal span {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 4.3vw, 1.24rem);
       font-weight: 500;
       font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
       letter-spacing: 0.02em;
-      color: var(--text-ivory);
       line-height: 1;
     }
 
-    /* =========================================================================
-       8. PENSION LOTTERY — 5 Sets × 6 Individual Digit Tiles
-       ========================================================================= */
+    /* B. PENSION LOTTERY Vertical Precision List */
     .pension-list {
       display: flex;
       flex-direction: column;
@@ -360,75 +994,82 @@
 
     .pension-row {
       display: grid;
-      grid-template-columns: 28px minmax(0, 1fr) 32px;
+      grid-template-columns: 36px minmax(0, 1fr) 40px;
       align-items: center;
-      gap: 10px;
-      padding: 9px 10px 9px 12px;
-      background: rgba(7, 11, 20, 0.48);
-      border: 1px solid rgba(214, 190, 138, 0.14);
-      border-radius: var(--radius-row);
-      transition: border-color var(--transition-smooth), background var(--transition-smooth);
+      gap: 8px;
+      padding: 7px 6px 7px 12px;
+      background: rgba(8, 10, 16, 0.56);
+      border: 1px solid rgba(200, 171, 112, 0.15);
+      border-radius: 12px;
+      transition: border-color 0.22s ease, background 0.22s ease;
     }
 
     .pension-row:hover {
-      border-color: rgba(214, 190, 138, 0.3);
-      background: rgba(12, 19, 34, 0.68);
+      border-color: rgba(200, 171, 112, 0.34);
+      background: rgba(16, 21, 34, 0.72);
     }
 
-    .pension-index {
-      font-family: var(--font-num);
-      font-size: 0.78rem;
-      font-weight: 500;
+    .pension-idx {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.06em;
-      color: var(--gold-soft);
-      text-align: left;
+      color: var(--gold-main);
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       user-select: none;
+    }
+
+    .pension-idx::after {
+      content: "/";
+      color: var(--accent-sub);
+      opacity: 0.7;
     }
 
     .pension-digits {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(4px, 1.5vw, 7px);
+      gap: clamp(4px, 1.4vw, 7px);
     }
 
-    .digit-tile {
-      height: clamp(34px, 9vw, 40px);
+    .digit-cell {
+      height: clamp(34px, 8.8vw, 39px);
       border-radius: var(--radius-tile);
-      background: var(--bg-tile);
-      border: 1px solid rgba(214, 190, 138, 0.2);
-      box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.05);
+      background: rgba(21, 27, 40, 0.72);
+      border: 1px solid rgba(119, 112, 146, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-num);
-      font-size: clamp(1rem, 4.2vw, 1.18rem);
+      font-family: var(--font-mono);
+      font-size: clamp(0.98rem, 4.1vw, 1.14rem);
       font-weight: 500;
       font-variant-numeric: tabular-nums;
-      color: var(--text-ivory);
+      color: var(--text-primary);
       line-height: 1;
       user-select: none;
     }
 
     .row-copy-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
-      transition: color var(--transition-smooth), background var(--transition-smooth), border-color var(--transition-smooth), transform 0.15s ease;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
     .row-copy-btn:hover {
-      color: var(--gold-primary);
-      background: rgba(214, 190, 138, 0.08);
-      border-color: rgba(214, 190, 138, 0.22);
+      color: var(--gold-bright);
+      background: rgba(200, 171, 112, 0.08);
+      border-color: var(--gold-line);
     }
 
     .row-copy-btn:active {
@@ -441,163 +1082,76 @@
       stroke: currentColor;
     }
 
-    /* =========================================================================
-       9. BOTTOM ACTION AREA & FOOTER
-       ========================================================================= */
-    .oracle-actions {
+    /* Result Bottom Actions */
+    .result-closing {
+      text-align: center;
+      font-family: var(--font-kr-serif);
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      padding: 2px 6px 0;
+      word-break: keep-all;
+    }
+
+    .action-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 2px;
     }
 
-    .btn-primary {
-      width: 100%;
-      min-height: 54px;
-      border-radius: var(--radius-btn);
-      border: 1px solid rgba(214, 190, 138, 0.58);
-      background: linear-gradient(180deg, rgba(214, 190, 138, 0.18) 0%, rgba(197, 168, 111, 0.09) 100%);
-      color: var(--text-ivory);
-      font-family: var(--font-kr-sans);
-      font-size: 0.98rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.35),
-        0 0 22px rgba(214, 190, 138, 0.1),
-        inset 0 1px 0 rgba(244, 239, 230, 0.18);
-      transition: background var(--transition-smooth), border-color var(--transition-smooth), transform 0.15s ease, box-shadow var(--transition-smooth);
+    /* Staggered Reveal for Result Elements */
+    @keyframes fadeLift {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    .btn-primary:hover {
-      background: linear-gradient(180deg, rgba(214, 190, 138, 0.25) 0%, rgba(197, 168, 111, 0.14) 100%);
-      border-color: var(--gold-primary);
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.42),
-        0 0 28px rgba(214, 190, 138, 0.18);
+    .stagger-in {
+      opacity: 0;
+      animation: fadeLift 0.48s var(--ease-out) forwards;
     }
 
-    .btn-primary:active {
-      transform: scale(0.985);
-    }
-
-    .btn-primary .btn-star {
-      width: 16px;
-      height: 16px;
-      color: var(--gold-primary);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-primary.is-spinning .btn-star {
-      transform: rotate(180deg);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      min-height: 46px;
-      border-radius: var(--radius-btn);
-      border: 1px solid var(--gold-line);
-      background: rgba(13, 21, 38, 0.56);
-      color: var(--text-secondary);
-      font-family: var(--font-kr-sans);
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(214, 190, 138, 0.08);
-      border-color: var(--gold-line-strong);
-      color: var(--text-ivory);
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.985);
-    }
-
-    .btn-secondary svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-    }
-
+    /* =========================================================================
+       9. GLOBAL FOOTER & TOAST
+       ========================================================================= */
     .oracle-footer {
       text-align: center;
-      padding: 6px 8px 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer-hint {
-      font-size: 0.8rem;
-      font-weight: 300;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
+      padding: 10px 8px 4px;
+      border-top: 1px solid rgba(119, 112, 146, 0.14);
+      margin-top: 4px;
     }
 
     .footer-disclaimer {
       font-size: 0.72rem;
       font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.5;
-      letter-spacing: -0.01em;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      opacity: 0.76;
       word-break: keep-all;
-    }
-
-    /* =========================================================================
-       10. SUBTLE REVEAL ANIMATION (0.35s – 0.45s) & TOAST FEEDBACK
-       ========================================================================= */
-    @keyframes oracleReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(6px) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .reveal-item {
-      opacity: 0;
-      animation: oracleReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px));
-      transform: translate(-50%, 14px);
-      background: rgba(15, 23, 42, 0.94);
+      bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+      transform: translate(-50%, 16px);
+      background: rgba(16, 21, 34, 0.96);
       border: 1px solid var(--gold-line-strong);
-      color: var(--text-ivory);
-      padding: 11px 20px;
+      color: var(--text-primary);
+      padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 400;
-      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       white-space: nowrap;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(214, 190, 138, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(200, 171, 112, 0.16);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       opacity: 0;
       pointer-events: none;
-      z-index: 100;
-      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 120;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-out);
     }
 
     .toast.is-visible {
@@ -605,166 +1159,356 @@
       transform: translate(-50%, 0);
     }
 
-    /* Focus visibility for keyboard accessibility */
-    button:focus-visible {
-      outline: 2px solid var(--gold-primary);
+    .toast svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold-bright);
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--gold-bright);
       outline-offset: 2px;
     }
 
-    /* Desktop slight breathing room */
+    /* Desktop Breathing Room */
     @media (min-width: 520px) {
       body {
-        padding-top: 36px;
-        padding-bottom: 44px;
+        padding-top: 32px;
+        padding-bottom: 42px;
       }
-
-      .oracle-shell {
-        gap: 20px;
+      .oracle-app {
+        gap: 18px;
       }
-
       .oracle-card {
-        padding: 22px 22px 24px;
+        padding: 24px 22px 24px;
       }
     }
 
-    /* Respect reduced motion preference */
+    /* Reduced Motion Accessibility */
     @media (prefers-reduced-motion: reduce) {
-      .reveal-item {
-        animation: none;
-        opacity: 1;
-        transform: none;
+      .orbit-slow-cw,
+      .orbit-slow-ccw,
+      .dial-ring-spin,
+      .status-pulse {
+        animation: none !important;
       }
-      .btn-primary.is-spinning .btn-star {
-        transform: none;
+      .stagger-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal-overlay,
+      .reveal-core-glow,
+      .reveal-ring-outer,
+      .reveal-ring-inner,
+      .reveal-aperture,
+      .reveal-number-box {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Subtle Celestial Orbital Geometry Backdrop -->
-  <div class="celestial-backdrop" aria-hidden="true">
-    <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="300" cy="300" r="245" stroke="#D6BE8A" stroke-opacity="0.14" stroke-width="0.7" />
-      <circle cx="300" cy="300" r="192" stroke="#D6BE8A" stroke-opacity="0.12" stroke-width="0.6" stroke-dasharray="3 6" />
-      <circle cx="300" cy="300" r="134" stroke="#D6BE8A" stroke-opacity="0.16" stroke-width="0.6" />
-      <line x1="300" y1="24" x2="300" y2="576" stroke="#D6BE8A" stroke-opacity="0.08" stroke-width="0.6" />
-      <line x1="24" y1="300" x2="576" y2="300" stroke="#D6BE8A" stroke-opacity="0.08" stroke-width="0.6" />
-      <!-- Fine Constellation Points -->
-      <circle cx="152" cy="182" r="1.4" fill="#D6BE8A" fill-opacity="0.55" />
-      <circle cx="212" cy="146" r="1" fill="#F4EFE6" fill-opacity="0.4" />
-      <circle cx="446" cy="176" r="1.3" fill="#D6BE8A" fill-opacity="0.5" />
-      <circle cx="478" cy="240" r="1" fill="#F4EFE6" fill-opacity="0.35" />
-      <circle cx="118" cy="340" r="1.1" fill="#D6BE8A" fill-opacity="0.4" />
-      <circle cx="468" cy="396" r="1.4" fill="#D6BE8A" fill-opacity="0.45" />
-      <path d="M152 182 L212 146 M446 176 L478 240" stroke="#D6BE8A" stroke-opacity="0.14" stroke-width="0.6" />
+  <!-- Ambient Observatory Background -->
+  <div class="observatory-bg" aria-hidden="true">
+    <canvas id="starfield-canvas"></canvas>
+    <svg class="orbital-backdrop-svg" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="orbit-slow-cw">
+        <circle cx="320" cy="320" r="286" stroke="#C8AB70" stroke-opacity="0.12" stroke-width="0.7" />
+        <circle cx="320" cy="34" r="2" fill="#E5D2A4" fill-opacity="0.6" />
+        <circle cx="568" cy="462" r="1.5" fill="#777092" fill-opacity="0.7" />
+      </g>
+      <g class="orbit-slow-ccw">
+        <circle cx="320" cy="320" r="224" stroke="#777092" stroke-opacity="0.22" stroke-width="0.65" stroke-dasharray="2 7" />
+        <circle cx="144" cy="182" r="1.6" fill="#C8AB70" fill-opacity="0.55" />
+        <circle cx="496" cy="182" r="1.2" fill="#F2EFE8" fill-opacity="0.4" />
+        <path d="M144 182 L205 145 L268 164" stroke="#777092" stroke-opacity="0.22" stroke-width="0.6" />
+        <circle cx="205" cy="145" r="1.1" fill="#F2EFE8" fill-opacity="0.45" />
+        <circle cx="268" cy="164" r="1.3" fill="#C8AB70" fill-opacity="0.45" />
+      </g>
+      <circle cx="320" cy="320" r="154" stroke="#C8AB70" stroke-opacity="0.1" stroke-width="0.6" />
+      <line x1="320" y1="20" x2="320" y2="620" stroke="#777092" stroke-opacity="0.09" stroke-width="0.6" />
+      <line x1="20" y1="320" x2="620" y2="320" stroke="#777092" stroke-opacity="0.09" stroke-width="0.6" />
     </svg>
   </div>
 
-  <!-- Main Application Shell -->
-  <main class="oracle-shell">
+  <!-- Main Shell -->
+  <main class="oracle-app">
 
-    <!-- Top Header -->
-    <header class="oracle-header">
-      <div class="oracle-emblem" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="20" cy="20" r="16.5" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.5" />
-          <circle cx="20" cy="20" r="11.5" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.5 3" stroke-opacity="0.45" />
-          <path d="M20 5.5L22.1 17.9L34.5 20L22.1 22.1L20 34.5L17.9 22.1L5.5 20L17.9 17.9L20 5.5Z" fill="currentColor" fill-opacity="0.92" />
-          <circle cx="20" cy="20" r="2" fill="#070B14" />
+    <!-- Observatory Top Status Bar -->
+    <div class="status-bar" aria-label="프라이빗 세션 상태">
+      <span class="status-left">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>PRIVATE SESSION</span>
+      </span>
+      <span class="status-right" id="session-badge">100 CANDIDATE SETS</span>
+    </div>
+
+    <!-- Brand Identity Header -->
+    <header class="brand-header">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.5" />
+          <circle cx="18" cy="18" r="10.2" stroke="#777092" stroke-width="0.7" stroke-dasharray="1.5 3" />
+          <path d="M18 4.5L19.7 16.3L31.5 18L19.7 19.7L18 31.5L16.3 19.7L4.5 18L16.3 16.3L18 4.5Z" fill="#E5D2A4" />
+          <circle cx="18" cy="18" r="1.8" fill="#080A10" />
         </svg>
       </div>
-
-      <p class="oracle-brand">LUCKY ORACLE</p>
-      <h1 class="oracle-headline">오늘의 행운을 점지합니다.</h1>
-      <p class="oracle-subcopy">당신에게 도착한 다섯 개의 숫자와 하나의 조합.</p>
-
-      <div class="celestial-divider" aria-hidden="true">
-        <span class="dot"></span>
-      </div>
+      <h1 class="brand-title">LUCKY ORACLE</h1>
+      <p class="brand-subtitle">THE PRIVATE NUMBER RITUAL</p>
     </header>
 
-    <!-- Middle Section 1: LOTTO 6/45 -->
-    <section class="oracle-card lotto-card" aria-labelledby="lotto-heading">
-      <div class="card-header">
-        <div class="section-title-group">
-          <span class="section-marker" aria-hidden="true"></span>
-          <h2 id="lotto-heading" class="section-title">LOTTO 6/45</h2>
-        </div>
-        <button type="button" class="copy-mini-btn" id="copy-lotto-btn" aria-label="로또 6/45 번호 복사">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    <!-- =======================================================================
+         STAGE 1 & 2: SELECTION VIEW
+         ======================================================================= -->
+    <section id="stage-select" class="stage" aria-label="숫자 선택 단계">
+
+      <div class="hero-copy">
+        <h2 class="hero-headline">당신의 직감이 닿은 숫자,<br />오늘의 조합이 됩니다.</h2>
+        <p class="hero-subcopy">100개의 조합이 준비되었습니다. 당신의 직감을 믿으세요.</p>
+      </div>
+
+      <!-- Precision Observatory 100-Set Dial -->
+      <div class="dial-stage">
+        <div class="dial-frame" id="observatory-dial">
+          <div class="dial-halo" aria-hidden="true"></div>
+
+          <svg class="dial-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Outer subtle ring -->
+            <circle cx="120" cy="120" r="108" stroke="#777092" stroke-opacity="0.28" stroke-width="0.8" />
+            <!-- 100 precision ticks injected via JS -->
+            <g id="dial-ticks"></g>
+            <!-- Slowly rotating inner dashed orbital -->
+            <g class="dial-ring-spin">
+              <circle cx="120" cy="120" r="84" stroke="#C8AB70" stroke-opacity="0.26" stroke-width="0.8" stroke-dasharray="2 6" />
+              <circle cx="120" cy="36" r="1.8" fill="#E5D2A4" fill-opacity="0.8" />
+              <circle cx="120" cy="204" r="1.2" fill="#777092" fill-opacity="0.8" />
+            </g>
+            <!-- Inner core bezel -->
+            <circle cx="120" cy="120" r="68" fill="rgba(8, 10, 16, 0.52)" stroke="#C8AB70" stroke-opacity="0.34" stroke-width="0.8" />
+            <!-- Coordinate pointer needle that rotates to selected number (1..100) -->
+            <g class="dial-pointer-group" id="dial-pointer">
+              <line x1="120" y1="12" x2="120" y2="30" stroke="#E5D2A4" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="120" cy="12" r="3.2" fill="#E5D2A4" />
+              <circle cx="120" cy="12" r="6.5" stroke="#C8AB70" stroke-opacity="0.45" stroke-width="0.8" />
+            </g>
           </svg>
-          <span>복사</span>
+
+          <div class="dial-readout">
+            <span class="dial-kicker" id="dial-kicker">READY</span>
+            <span class="dial-number" id="dial-number">100</span>
+            <span class="dial-caption" id="dial-caption">CANDIDATE SETS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Numeric Input & Confirmation Card -->
+      <div class="oracle-card">
+        <div class="select-prompt">
+          <p class="select-prompt-title">01 — 100 중 하나의 숫자를 선택하세요.</p>
+          <p class="select-prompt-sub">01 — 100 / ONE NUMBER, ONE DESTINY</p>
+        </div>
+
+        <form id="selection-form" novalidate>
+          <div class="input-well" id="input-well">
+            <span class="input-corner tl" aria-hidden="true"></span>
+            <span class="input-corner tr" aria-hidden="true"></span>
+            <span class="input-corner bl" aria-hidden="true"></span>
+            <span class="input-corner br" aria-hidden="true"></span>
+
+            <input
+              id="number-input"
+              class="number-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="3"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="01–100"
+              aria-label="1부터 100 사이의 숫자 입력"
+              aria-describedby="input-feedback"
+            />
+
+            <button type="button" class="input-clear-btn" id="input-clear-btn" aria-label="입력 지우기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <p class="input-feedback" id="input-feedback" aria-live="polite">
+            당신의 운명을 가리킬 숫자를 입력해 주세요.
+          </p>
+
+          <button type="submit" class="btn-primary" id="reveal-btn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L13.8 10.2L21.5 12L13.8 13.8L12 21.5L10.2 13.8L2.5 12L10.2 10.2L12 2.5Z" fill="currentColor" />
+            </svg>
+            <span>운명의 조합 확인하기</span>
+          </button>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         STAGE 4: RESULT VIEW
+         ======================================================================= -->
+    <section id="stage-result" class="stage is-hidden" aria-label="선택된 행운의 조합 결과">
+
+      <!-- Selected Coordinate Banner -->
+      <div class="selection-banner stagger-in" style="animation-delay: 0ms;">
+        <div class="banner-tags">
+          <span>ORACLE REVEALED</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>YOUR SELECTION</span>
+        </div>
+        <div class="selected-coordinate" id="result-selected-num">
+          001<span class="denom">/ 100</span>
+        </div>
+        <p class="banner-copy">당신이 선택한 숫자의 조합이 도착했습니다.</p>
+        <button type="button" class="reselect-link" id="reselect-same-pool-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>같은 100개 조합에서 다른 숫자 선택</span>
         </button>
       </div>
 
-      <div class="lotto-grid" id="lotto-container" aria-live="polite" aria-label="추천 로또 번호 6개">
-        <!-- Populated dynamically on load -->
-      </div>
-    </section>
-
-    <!-- Middle Section 2: PENSION LOTTERY -->
-    <section class="oracle-card" aria-labelledby="pension-heading">
-      <div class="card-header">
-        <div class="section-title-group">
-          <span class="section-marker" aria-hidden="true"></span>
-          <h2 id="pension-heading" class="section-title">PENSION LOTTERY</h2>
+      <!-- A. LOTTO 6/45 Card -->
+      <article class="oracle-card lotto-card stagger-in" style="animation-delay: 90ms;" aria-labelledby="lotto-title">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-diamond" aria-hidden="true"></span>
+            <h2 id="lotto-title" class="card-title">LOTTO 6/45</h2>
+          </div>
+          <button type="button" class="copy-pill-btn" id="copy-lotto-btn" aria-label="로또 6/45 번호 복사">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
         </div>
-        <button type="button" class="copy-mini-btn" id="copy-pension-btn" aria-label="연금복권 5세트 전체 복사">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+        <div class="lotto-grid" id="lotto-container" aria-label="추천 로또 6개 번호"></div>
+      </article>
+
+      <!-- B. PENSION LOTTERY Card -->
+      <article class="oracle-card stagger-in" style="animation-delay: 180ms;" aria-labelledby="pension-title">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-diamond" aria-hidden="true"></span>
+            <h2 id="pension-title" class="card-title">PENSION LOTTERY</h2>
+          </div>
+          <button type="button" class="copy-pill-btn" id="copy-pension-btn" aria-label="연금복권 5세트 전체 복사">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+
+        <div class="pension-list" id="pension-container" aria-label="추천 연금복권 5세트"></div>
+      </article>
+
+      <!-- C. Bottom Actions -->
+      <p class="result-closing stagger-in" style="animation-delay: 250ms;">
+        이번 선택의 조합은 이 순간 당신만의 것입니다.
+      </p>
+
+      <div class="action-stack stagger-in" style="animation-delay: 300ms;">
+        <button type="button" class="btn-primary" id="copy-all-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span>복사</span>
+          <span>전체 번호 복사</span>
+        </button>
+
+        <button type="button" class="btn-secondary" id="reset-pool-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>새로운 100개의 조합 생성</span>
         </button>
       </div>
 
-      <div class="pension-list" id="pension-container" aria-live="polite" aria-label="추천 연금복권 번호 5세트">
-        <!-- Populated dynamically on load -->
-      </div>
     </section>
 
-    <!-- Bottom Action Buttons -->
-    <section class="oracle-actions" aria-label="번호 생성 및 복사 동작">
-      <button type="button" class="btn-primary" id="regenerate-btn">
-        <svg class="btn-star" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M12 2L13.9 10.1L22 12L13.9 13.9L12 22L10.1 13.9L2 12L10.1 10.1L12 2Z" fill="currentColor" />
-        </svg>
-        <span>새로운 행운 받기</span>
-      </button>
-
-      <button type="button" class="btn-secondary" id="copy-all-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <span>전체 번호 복사</span>
-      </button>
-    </section>
-
-    <!-- Footer Copy & Disclaimer -->
+    <!-- Global Footer -->
     <footer class="oracle-footer">
-      <p class="footer-hint">새로고침을 하면 새로운 조합이 찾아옵니다.</p>
-      <p class="footer-disclaimer">모든 조합은 무작위로 생성되며, 당첨 확률을 높여주지는 않습니다.</p>
+      <p class="footer-disclaimer">
+        모든 번호는 균등한 확률로 무작위 생성됩니다. 특정 번호가 실제 복권의 당첨 확률을 높여주지는 않습니다.
+      </p>
     </footer>
 
   </main>
 
-  <!-- Floating Copy Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">번호가 복사되었습니다</div>
+  <!-- =========================================================================
+       STAGE 3: REVEAL RITUAL OVERLAY
+       ========================================================================= -->
+  <div id="reveal-overlay" class="reveal-overlay" aria-hidden="true">
+    <div class="reveal-rig">
+      <div class="reveal-core-glow"></div>
+      <svg class="reveal-svg" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="reveal-ring-outer">
+          <circle cx="140" cy="140" r="122" stroke="#C8AB70" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="6 8" />
+          <circle cx="140" cy="18" r="2.5" fill="#E5D2A4" />
+          <circle cx="140" cy="262" r="2" fill="#777092" />
+        </g>
+        <g class="reveal-ring-inner">
+          <circle cx="140" cy="140" r="96" stroke="#777092" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="2 5" />
+          <line x1="140" y1="36" x2="140" y2="54" stroke="#E5D2A4" stroke-width="1.2" />
+          <line x1="140" y1="226" x2="140" y2="244" stroke="#E5D2A4" stroke-width="1.2" />
+          <line x1="36" y1="140" x2="54" y2="140" stroke="#C8AB70" stroke-width="1" />
+          <line x1="226" y1="140" x2="244" y2="140" stroke="#C8AB70" stroke-width="1" />
+        </g>
+        <g class="reveal-aperture">
+          <circle cx="140" cy="140" r="72" stroke="#E5D2A4" stroke-opacity="0.72" stroke-width="1.1" />
+          <circle cx="140" cy="140" r="64" stroke="#C8AB70" stroke-opacity="0.28" stroke-width="0.7" />
+        </g>
+      </svg>
+
+      <div class="reveal-number-box">
+        <div class="reveal-number-value" id="reveal-number-value">037</div>
+        <div class="reveal-number-denom">OF 100 CANDIDATES</div>
+      </div>
+    </div>
+    <p class="reveal-status-text" id="reveal-status-text">CALIBRATING ORACLE...</p>
+  </div>
+
+  <!-- Floating Copy Confirmation Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">번호가 복사되었습니다</span>
+  </div>
 
   <script>
     (() => {
       'use strict';
 
       /* =======================================================================
-         1. CRYPTOGRAPHIC UNBIASED RNG ENGINE (Rejection Sampling)
-         - Equivalent to uniform Excel RANDBETWEEN(min, max) without modulo bias.
+         1. CRYPTOGRAPHIC UNBIASED RNG & 100-SET CANDIDATE POOL ENGINE
+         - Web Crypto API (crypto.getRandomValues) with Rejection Sampling
+         - Fisher-Yates Shuffle for Lotto 6/45 (100 globally unique sets)
+         - 500 globally unique 6-digit strings for Pension Lottery (000000~999999)
+         - Strictly private per browser load; never shared or seeded statically
          ======================================================================= */
-      const UINT32_RANGE = 0x100000000; // 2^32 = 4,294,967,296
-      const rngBuffer = new Uint32Array(1);
+      const UINT32_RANGE = 0x100000000; // 2^32
+      const POOL_SIZE = 100;
+      const PENSION_PER_SET = 5;
+      const rngBuf = new Uint32Array(1);
 
       function secureRandomInt(min, max) {
         const range = max - min + 1;
@@ -774,68 +1518,128 @@
           const limit = UINT32_RANGE - (UINT32_RANGE % range);
           let value;
           do {
-            window.crypto.getRandomValues(rngBuffer);
-            value = rngBuffer[0];
+            window.crypto.getRandomValues(rngBuf);
+            value = rngBuf[0];
           } while (value >= limit);
           return min + (value % range);
         }
 
-        // Graceful fallback only if Web Crypto API is unavailable
+        // Emergency fallback only if Web Crypto API is completely absent
         return min + Math.floor(Math.random() * range);
       }
 
       /**
-       * Generate 1 set of Lotto 6/45 numbers:
-       * - 6 unique integers from 1 to 45
-       * - Sorted ascending
-       * - Formatted as 2-digit strings ("01" ~ "45")
+       * Generate 1 Lotto 6/45 set using Fisher-Yates Shuffle on [1..45]
+       * Returns 6 ascending two-digit strings ("01" ~ "45")
        */
-      function generateLottoSet() {
-        const picked = new Set();
-        while (picked.size < 6) {
-          picked.add(secureRandomInt(1, 45));
+      function drawSingleLottoSet() {
+        const pool = Array.from({ length: 45 }, (_, i) => i + 1);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = secureRandomInt(0, i);
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
         }
-        return Array.from(picked)
+        return pool
+          .slice(0, 6)
           .sort((a, b) => a - b)
-          .map((num) => String(num).padStart(2, '0'));
+          .map((n) => String(n).padStart(2, '0'));
       }
 
       /**
-       * Generate 5 sets of Pension Lottery 6-digit numbers:
-       * - Each set is 000000 ~ 999999 (digits 0~9 may repeat within a set)
-       * - Preserves leading zeros
-       * - All 5 sets are strictly distinct
+       * Generate 100 independent candidate packages:
+       * - 100 distinct Lotto 6/45 sets
+       * - 500 distinct 6-digit Pension strings (5 per package), preserving leading zeros
        */
-      function generatePensionSets(count = 5) {
-        const picked = new Set();
-        while (picked.size < count) {
-          const numStr = String(secureRandomInt(0, 999999)).padStart(6, '0');
-          picked.add(numStr);
+      function createCandidatePool() {
+        // 1) 100 unique Lotto combinations
+        const lottoKeys = new Set();
+        const lottoSets = [];
+        while (lottoSets.length < POOL_SIZE) {
+          const set = drawSingleLottoSet();
+          const key = set.join('-');
+          if (!lottoKeys.has(key)) {
+            lottoKeys.add(key);
+            lottoSets.push(set);
+          }
         }
-        return Array.from(picked);
+
+        // 2) 500 unique 6-digit Pension Lottery strings across the entire 100-set pool
+        const totalPension = POOL_SIZE * PENSION_PER_SET;
+        const pensionUnique = new Set();
+        while (pensionUnique.size < totalPension) {
+          const numStr = String(secureRandomInt(0, 999999)).padStart(6, '0');
+          pensionUnique.add(numStr);
+        }
+        const pensionAll = Array.from(pensionUnique);
+
+        // 3) Assemble 100 packages (index 1..100)
+        const packages = [];
+        for (let i = 0; i < POOL_SIZE; i++) {
+          packages.push({
+            number: i + 1,
+            lotto: lottoSets[i],
+            pension: pensionAll.slice(i * PENSION_PER_SET, (i + 1) * PENSION_PER_SET)
+          });
+        }
+
+        return Object.freeze(packages);
+      }
+
+      function generateSessionCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 4; i++) {
+          code += chars[secureRandomInt(0, chars.length - 1)];
+        }
+        return code;
       }
 
       /* =======================================================================
-         2. APPLICATION STATE & DOM REFERENCES
+         2. ENCAPSULATED SESSION STATE (Private In-Memory Closure)
          ======================================================================= */
-      const state = {
-        lotto: [],
-        pension: []
-      };
-
-      const lottoContainer = document.getElementById('lotto-container');
-      const pensionContainer = document.getElementById('pension-container');
-      const regenerateBtn = document.getElementById('regenerate-btn');
-      const copyLottoBtn = document.getElementById('copy-lotto-btn');
-      const copyPensionBtn = document.getElementById('copy-pension-btn');
-      const copyAllBtn = document.getElementById('copy-all-btn');
-      const toastEl = document.getElementById('toast');
-
+      let candidatePool = [];
+      let currentSelection = null; // integer 1..100
+      let isRevealing = false;
       let toastTimer = null;
 
       /* =======================================================================
-         3. UI RENDERING
+         3. DOM REFERENCES
          ======================================================================= */
+      const sessionBadge = document.getElementById('session-badge');
+      const stageSelect = document.getElementById('stage-select');
+      const stageResult = document.getElementById('stage-result');
+
+      const dialFrame = document.getElementById('observatory-dial');
+      const dialTicksGroup = document.getElementById('dial-ticks');
+      const dialPointer = document.getElementById('dial-pointer');
+      const dialKicker = document.getElementById('dial-kicker');
+      const dialNumber = document.getElementById('dial-number');
+      const dialCaption = document.getElementById('dial-caption');
+
+      const selectionForm = document.getElementById('selection-form');
+      const inputWell = document.getElementById('input-well');
+      const numberInput = document.getElementById('number-input');
+      const clearBtn = document.getElementById('input-clear-btn');
+      const inputFeedback = document.getElementById('input-feedback');
+      const revealBtn = document.getElementById('reveal-btn');
+
+      const revealOverlay = document.getElementById('reveal-overlay');
+      const revealNumberValue = document.getElementById('reveal-number-value');
+      const revealStatusText = document.getElementById('reveal-status-text');
+
+      const resultSelectedNum = document.getElementById('result-selected-num');
+      const reselectSamePoolBtn = document.getElementById('reselect-same-pool-btn');
+      const lottoContainer = document.getElementById('lotto-container');
+      const pensionContainer = document.getElementById('pension-container');
+      const copyLottoBtn = document.getElementById('copy-lotto-btn');
+      const copyPensionBtn = document.getElementById('copy-pension-btn');
+      const copyAllBtn = document.getElementById('copy-all-btn');
+      const resetPoolBtn = document.getElementById('reset-pool-btn');
+
+      const toastEl = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+
       const COPY_ICON_SVG = `
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -843,83 +1647,268 @@
         </svg>
       `;
 
-      function renderLotto(numbers) {
-        const fragment = document.createDocumentFragment();
+      /* =======================================================================
+         4. PRECISION DIAL TICK RENDERER (100 Radial Observatory Divisions)
+         ======================================================================= */
+      function buildDialTicks() {
+        const NS = 'http://www.w3.org/2000/svg';
+        const frag = document.createDocumentFragment();
+        const cx = 120;
+        const cy = 120;
 
-        numbers.forEach((numStr, idx) => {
-          const orb = document.createElement('div');
-          orb.className = 'lotto-orb reveal-item';
-          orb.style.animationDelay = `${idx * 35}ms`;
+        for (let i = 0; i < 100; i++) {
+          const angleRad = ((i / 100) * 360 - 90) * (Math.PI / 180);
+          const isMajor = i % 10 === 0;
+          const isMid = i % 5 === 0 && !isMajor;
 
-          const span = document.createElement('span');
-          span.textContent = numStr;
-          orb.appendChild(span);
+          const rOuter = 104;
+          const rInner = isMajor ? 94 : isMid ? 97.5 : 100;
 
-          fragment.appendChild(orb);
-        });
+          const x1 = cx + Math.cos(angleRad) * rInner;
+          const y1 = cy + Math.sin(angleRad) * rInner;
+          const x2 = cx + Math.cos(angleRad) * rOuter;
+          const y2 = cy + Math.sin(angleRad) * rOuter;
 
-        lottoContainer.replaceChildren(fragment);
-      }
+          const line = document.createElementNS(NS, 'line');
+          line.setAttribute('x1', x1.toFixed(2));
+          line.setAttribute('y1', y1.toFixed(2));
+          line.setAttribute('x2', x2.toFixed(2));
+          line.setAttribute('y2', y2.toFixed(2));
+          line.setAttribute('stroke', isMajor ? '#C8AB70' : '#777092');
+          line.setAttribute('stroke-opacity', isMajor ? '0.68' : isMid ? '0.4' : '0.24');
+          line.setAttribute('stroke-width', isMajor ? '1.15' : '0.75');
+          frag.appendChild(line);
+        }
 
-      function renderPension(sets) {
-        const fragment = document.createDocumentFragment();
-
-        sets.forEach((numStr, idx) => {
-          const setLabel = String(idx + 1).padStart(2, '0');
-          const row = document.createElement('div');
-          row.className = 'pension-row reveal-item';
-          row.style.animationDelay = `${110 + idx * 45}ms`;
-
-          const indexEl = document.createElement('span');
-          indexEl.className = 'pension-index';
-          indexEl.textContent = setLabel;
-
-          const digitsWrap = document.createElement('div');
-          digitsWrap.className = 'pension-digits';
-          digitsWrap.setAttribute('aria-label', `세트 ${setLabel}: ${numStr}`);
-
-          for (const ch of numStr) {
-            const tile = document.createElement('span');
-            tile.className = 'digit-tile';
-            tile.textContent = ch;
-            digitsWrap.appendChild(tile);
-          }
-
-          const rowCopyBtn = document.createElement('button');
-          rowCopyBtn.type = 'button';
-          rowCopyBtn.className = 'row-copy-btn';
-          rowCopyBtn.setAttribute('aria-label', `연금복권 ${setLabel}번 세트 복사`);
-          rowCopyBtn.innerHTML = COPY_ICON_SVG;
-          rowCopyBtn.addEventListener('click', () => {
-            copyToClipboard(numStr);
-          });
-
-          row.append(indexEl, digitsWrap, rowCopyBtn);
-          fragment.appendChild(row);
-        });
-
-        pensionContainer.replaceChildren(fragment);
-      }
-
-      function generateAndRender() {
-        state.lotto = generateLottoSet();
-        state.pension = generatePensionSets(5);
-
-        renderLotto(state.lotto);
-        renderPension(state.pension);
+        dialTicksGroup.replaceChildren(frag);
       }
 
       /* =======================================================================
-         4. CLIPBOARD & TOAST FEEDBACK
+         5. INPUT VALIDATION & DIAL SYNCHRONIZATION
+         - Only integers 1..100 allowed
+         - 1..99 visualized as 2 digits ("01".."99"), 100 as "100"
          ======================================================================= */
-      function showToast(message = '번호가 복사되었습니다') {
-        toastEl.textContent = message;
-        toastEl.classList.add('is-visible');
+      const VALID_INT_REGEX = /^(0?[1-9]|[1-9][0-9]|100)$/;
 
+      function formatDisplayNumber(n) {
+        return n === 100 ? '100' : String(n).padStart(2, '0');
+      }
+
+      function formatCoordinateThreeDigit(n) {
+        return String(n).padStart(3, '0');
+      }
+
+      function parseValidSelection(rawStr) {
+        const trimmed = rawStr.trim();
+        if (!VALID_INT_REGEX.test(trimmed)) return null;
+        const num = Number.parseInt(trimmed, 10);
+        return num >= 1 && num <= 100 ? num : null;
+      }
+
+      function updateSelectionUI(hadRejectedChar = false) {
+        const raw = numberInput.value;
+        clearBtn.classList.toggle('is-visible', raw.length > 0);
+
+        if (raw.length === 0) {
+          inputWell.classList.remove('is-invalid');
+          dialFrame.classList.remove('is-locked');
+          dialKicker.textContent = 'READY';
+          dialNumber.textContent = '100';
+          dialCaption.textContent = 'CANDIDATE SETS';
+          revealBtn.disabled = true;
+
+          if (hadRejectedChar) {
+            inputFeedback.textContent = '1부터 100 사이의 숫자만 입력할 수 있습니다.';
+            inputFeedback.className = 'input-feedback is-error';
+          } else {
+            inputFeedback.textContent = '당신의 운명을 가리킬 숫자를 입력해 주세요.';
+            inputFeedback.className = 'input-feedback';
+          }
+          return;
+        }
+
+        const validNum = parseValidSelection(raw);
+
+        if (validNum !== null) {
+          const visualNum = formatDisplayNumber(validNum);
+          const deg = (validNum / 100) * 360;
+
+          inputWell.classList.remove('is-invalid');
+          dialFrame.classList.add('is-locked');
+          dialPointer.style.transform = `rotate(${deg}deg)`;
+          dialKicker.textContent = 'SELECTED';
+          dialNumber.textContent = visualNum;
+          dialCaption.textContent = `SET ${formatCoordinateThreeDigit(validNum)} / 100`;
+
+          inputFeedback.textContent = hadRejectedChar
+            ? '숫자만 입력 가능합니다. 현재 선택 번호로 확인할 수 있습니다.'
+            : `${visualNum}번 조합을 불러올 준비가 되었습니다.`;
+          inputFeedback.className = 'input-feedback is-ready';
+          revealBtn.disabled = false;
+        } else {
+          inputWell.classList.add('is-invalid');
+          dialFrame.classList.remove('is-locked');
+          dialKicker.textContent = 'OUT OF RANGE';
+          dialNumber.textContent = '100';
+          dialCaption.textContent = '01 — 100 ONLY';
+
+          inputFeedback.textContent = '01부터 100 사이의 정수만 선택할 수 있습니다.';
+          inputFeedback.className = 'input-feedback is-error';
+          revealBtn.disabled = true;
+        }
+      }
+
+      /* =======================================================================
+         6. REVEAL RITUAL & RESULT RENDERING
+         ======================================================================= */
+      function renderResultPackage(pkg) {
+        currentSelection = pkg.number;
+        const coordStr = formatCoordinateThreeDigit(pkg.number);
+
+        resultSelectedNum.innerHTML = `${coordStr}<span class="denom">/ 100</span>`;
+
+        // Render Lotto 6/45 Medals
+        const lottoFrag = document.createDocumentFragment();
+        pkg.lotto.forEach((numStr) => {
+          const medal = document.createElement('div');
+          medal.className = 'lotto-medal';
+          const span = document.createElement('span');
+          span.textContent = numStr;
+          medal.appendChild(span);
+          lottoFrag.appendChild(medal);
+        });
+        lottoContainer.replaceChildren(lottoFrag);
+
+        // Render Pension Lottery 5 Sets (6-digit string preserved strictly)
+        const pensionFrag = document.createDocumentFragment();
+        pkg.pension.forEach((sixDigits, idx) => {
+          const setNo = String(idx + 1).padStart(2, '0');
+          const row = document.createElement('div');
+          row.className = 'pension-row';
+
+          const idxEl = document.createElement('span');
+          idxEl.className = 'pension-idx';
+          idxEl.textContent = setNo;
+
+          const digitsGrid = document.createElement('div');
+          digitsGrid.className = 'pension-digits';
+          digitsGrid.setAttribute('aria-label', `연금복권 ${setNo}번 세트: ${sixDigits}`);
+
+          for (let c = 0; c < sixDigits.length; c++) {
+            const cell = document.createElement('span');
+            cell.className = 'digit-cell';
+            cell.textContent = sixDigits[c];
+            digitsGrid.appendChild(cell);
+          }
+
+          const rowBtn = document.createElement('button');
+          rowBtn.type = 'button';
+          rowBtn.className = 'row-copy-btn';
+          rowBtn.setAttribute('aria-label', `연금복권 ${setNo}번 세트 복사`);
+          rowBtn.innerHTML = COPY_ICON_SVG;
+          rowBtn.addEventListener('click', () => copyToClipboard(sixDigits));
+
+          row.append(idxEl, digitsGrid, rowBtn);
+          pensionFrag.appendChild(row);
+        });
+        pensionContainer.replaceChildren(pensionFrag);
+
+        // Replay staggered reveal cleanly
+        stageResult.querySelectorAll('.stagger-in').forEach((el) => {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+
+      function triggerRevealRitual(selectedNum) {
+        if (isRevealing) return;
+        const pkg = candidatePool[selectedNum - 1];
+        if (!pkg) return;
+
+        isRevealing = true;
+        numberInput.blur();
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          renderResultPackage(pkg);
+          stageSelect.classList.add('is-hidden');
+          stageResult.classList.remove('is-hidden');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          isRevealing = false;
+          return;
+        }
+
+        const coordStr = formatCoordinateThreeDigit(selectedNum);
+        revealNumberValue.textContent = coordStr;
+        revealStatusText.textContent = `ALIGNING COORDINATE ${coordStr} / 100`;
+
+        revealOverlay.setAttribute('aria-hidden', 'false');
+        revealOverlay.classList.remove('is-active');
+        void revealOverlay.offsetWidth;
+        revealOverlay.classList.add('is-active');
+
+        setTimeout(() => {
+          revealStatusText.textContent = 'ORACLE REVEALED';
+        }, 720);
+
+        setTimeout(() => {
+          renderResultPackage(pkg);
+          stageSelect.classList.add('is-hidden');
+          stageResult.classList.remove('is-hidden');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }, 1020);
+
+        setTimeout(() => {
+          revealOverlay.classList.remove('is-active');
+          revealOverlay.setAttribute('aria-hidden', 'true');
+          isRevealing = false;
+        }, 1240);
+      }
+
+      /* =======================================================================
+         7. SESSION INITIALIZATION & RESET
+         ======================================================================= */
+      function initNewSession(notifyToast = false) {
+        candidatePool = createCandidatePool();
+        currentSelection = null;
+
+        const sessionCode = generateSessionCode();
+        sessionBadge.textContent = `100 SETS · #${sessionCode}`;
+
+        numberInput.value = '';
+        updateSelectionUI(false);
+
+        stageResult.classList.add('is-hidden');
+        stageSelect.classList.remove('is-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (notifyToast) {
+          showToast('새로운 100개의 조합이 준비되었습니다');
+        }
+      }
+
+      function returnToSelectionSamePool() {
+        stageResult.classList.add('is-hidden');
+        stageSelect.classList.remove('is-hidden');
+
+        if (currentSelection !== null) {
+          numberInput.value = formatDisplayNumber(currentSelection);
+          updateSelectionUI(false);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         8. CLIPBOARD & TOAST FEEDBACK
+         ======================================================================= */
+      function showToast(msg = '번호가 복사되었습니다') {
+        toastMessage.textContent = msg;
+        toastEl.classList.add('is-visible');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastEl.classList.remove('is-visible');
-        }, 1900);
+        }, 2000);
       }
 
       async function copyToClipboard(text) {
@@ -927,76 +1916,196 @@
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);
           } else {
-            fallbackCopyText(text);
+            fallbackCopy(text);
           }
           showToast('번호가 복사되었습니다');
-        } catch (err) {
+        } catch (_) {
           try {
-            fallbackCopyText(text);
+            fallbackCopy(text);
             showToast('번호가 복사되었습니다');
-          } catch (_) {
+          } catch (__) {
             showToast('복사에 실패했습니다');
           }
         }
       }
 
-      function fallbackCopyText(text) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.top = '-9999px';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
         document.execCommand('copy');
-        document.body.removeChild(textarea);
+        document.body.removeChild(ta);
       }
 
-      function formatLottoText() {
-        return `LOTTO 6/45\n${state.lotto.join(' · ')}`;
+      function getCurrentPackage() {
+        return currentSelection !== null ? candidatePool[currentSelection - 1] : null;
       }
 
-      function formatPensionText() {
-        const lines = state.pension.map((num, idx) => `${String(idx + 1).padStart(2, '0')} | ${num}`);
-        return `PENSION LOTTERY\n${lines.join('\n')}`;
+      function formatLottoCopy(pkg) {
+        return `LOTTO 6/45\n${pkg.lotto.join(' · ')}`;
       }
 
-      function formatAllText() {
-        return `[LUCKY ORACLE]\n\n${formatLottoText()}\n\n${formatPensionText()}`;
+      function formatPensionCopy(pkg) {
+        const rows = pkg.pension.map((num, i) => `${String(i + 1).padStart(2, '0')} / ${num}`);
+        return `PENSION LOTTERY\n${rows.join('\n')}`;
+      }
+
+      function formatAllCopy(pkg) {
+        const coord = formatCoordinateThreeDigit(pkg.number);
+        return `[LUCKY ORACLE — ${coord} / 100]\n\n${formatLottoCopy(pkg)}\n\n${formatPensionCopy(pkg)}`;
       }
 
       /* =======================================================================
-         5. EVENT BINDINGS & LIFECYCLE
+         9. SUBTLE LIGHT-PARTICLE STARFIELD (Lightweight Canvas)
          ======================================================================= */
-      regenerateBtn.addEventListener('click', () => {
-        regenerateBtn.classList.remove('is-spinning');
-        // Force reflow to restart star rotation smoothly
-        void regenerateBtn.offsetWidth;
-        regenerateBtn.classList.add('is-spinning');
-        generateAndRender();
+      function initStarfield() {
+        const canvas = document.getElementById('starfield-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        let rafId = null;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(34, Math.max(18, Math.floor((width * height) / 26000)));
+          particles = Array.from({ length: count }, (_, idx) => ({
+            x: (secureRandomInt(0, 1000) / 1000) * width,
+            y: (secureRandomInt(0, 1000) / 1000) * height,
+            r: idx % 5 === 0 ? 1.35 : 0.85,
+            baseAlpha: idx % 4 === 0 ? 0.42 : 0.24,
+            phase: (secureRandomInt(0, 628) / 100),
+            speed: 0.008 + (secureRandomInt(1, 10) / 1000),
+            driftY: -0.04 - (secureRandomInt(1, 8) / 100),
+            isGold: idx % 3 === 0
+          }));
+        }
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of particles) {
+            if (!prefersReduced) {
+              p.phase += p.speed;
+              p.y += p.driftY;
+              if (p.y < -8) p.y = height + 8;
+            }
+            const alpha = p.baseAlpha * (0.6 + 0.4 * Math.sin(p.phase));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.isGold
+              ? `rgba(229, 210, 164, ${alpha.toFixed(3)})`
+              : `rgba(242, 239, 232, ${(alpha * 0.85).toFixed(3)})`;
+            ctx.fill();
+          }
+
+          if (!prefersReduced && !document.hidden) {
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        resize();
+        drawFrame();
+
+        window.addEventListener('resize', () => {
+          resize();
+          if (prefersReduced) drawFrame();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !prefersReduced && !rafId) {
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        });
+      }
+
+      /* =======================================================================
+         10. EVENT BINDINGS & LIFECYCLE
+         ======================================================================= */
+      numberInput.addEventListener('input', () => {
+        const before = numberInput.value;
+        const cleaned = before.replace(/[^0-9]/g, '').slice(0, 3);
+        const rejected = before !== cleaned;
+        if (rejected) {
+          numberInput.value = cleaned;
+        }
+        updateSelectionUI(rejected);
       });
 
+      numberInput.addEventListener('blur', () => {
+        const validNum = parseValidSelection(numberInput.value);
+        if (validNum !== null) {
+          numberInput.value = formatDisplayNumber(validNum);
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        numberInput.value = '';
+        updateSelectionUI(false);
+        numberInput.focus();
+      });
+
+      selectionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const validNum = parseValidSelection(numberInput.value);
+        if (validNum === null) {
+          updateSelectionUI(false);
+          return;
+        }
+        numberInput.value = formatDisplayNumber(validNum);
+        triggerRevealRitual(validNum);
+      });
+
+      reselectSamePoolBtn.addEventListener('click', returnToSelectionSamePool);
+
       copyLottoBtn.addEventListener('click', () => {
-        copyToClipboard(formatLottoText());
+        const pkg = getCurrentPackage();
+        if (pkg) copyToClipboard(formatLottoCopy(pkg));
       });
 
       copyPensionBtn.addEventListener('click', () => {
-        copyToClipboard(formatPensionText());
+        const pkg = getCurrentPackage();
+        if (pkg) copyToClipboard(formatPensionCopy(pkg));
       });
 
       copyAllBtn.addEventListener('click', () => {
-        copyToClipboard(formatAllText());
+        const pkg = getCurrentPackage();
+        if (pkg) copyToClipboard(formatAllCopy(pkg));
       });
 
-      // Generate fresh numbers immediately on initial load
-      document.addEventListener('DOMContentLoaded', generateAndRender);
+      resetPoolBtn.addEventListener('click', () => {
+        initNewSession(true);
+      });
 
-      // Ensure bfcache restoration (iOS Safari / mobile back-forward) does not show stale numbers
+      // Boot on initial DOM load
+      document.addEventListener('DOMContentLoaded', () => {
+        buildDialTicks();
+        initStarfield();
+        initNewSession(false);
+      });
+
+      // Reset cleanly if mobile Safari restores page from bfcache
       window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
-          generateAndRender();
+          initNewSession(false);
         }
       });
     })();
