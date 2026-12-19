@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <title>LUCKY ORACLE — 오늘의 행운을 점지합니다</title>
+  <meta name="description" content="로또 6/45 1세트와 연금복권 720+ 5세트를 즉석에서 무작위로 추천하는 모바일 웹 서비스, LUCKY ORACLE." />
+  <meta name="theme-color" content="#070B14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LUCKY ORACLE" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23D6BE8A' stroke-width='1.5' stroke-opacity='0.6'/%3E%3Cpath d='M32 10 L35 29 L54 32 L35 35 L32 54 L29 35 L10 32 L29 29 Z' fill='%23D6BE8A'/%3E%3C/svg%3E" />
+
+  <!-- Minimal Inline PWA Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LUCKY%20ORACLE%22%2C%22short_name%22%3A%22LUCKY%20ORACLE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070B14%22%2C%22theme_color%22%3A%22%23070B14%22%7D" />
+
+  <!-- Typography: Refined Display Serif, Korean Sans/Serif, Tabular Numerals -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — Midnight Navy & Champagne Gold Celestial Palette
+       ========================================================================= */
+    :root {
+      --bg-base: #070B14;
+      --bg-elevated: #0C1322;
+      --bg-card: rgba(13, 21, 38, 0.72);
+      --bg-tile: rgba(7, 11, 20, 0.68);
+      --bg-orb: radial-gradient(circle at 32% 28%, rgba(28, 41, 68, 0.95) 0%, rgba(11, 18, 34, 0.98) 72%, rgba(7, 11, 20, 1) 100%);
+
+      --gold-primary: #D6BE8A;
+      --gold-soft: rgba(214, 190, 138, 0.65);
+      --gold-line: rgba(214, 190, 138, 0.22);
+      --gold-line-strong: rgba(214, 190, 138, 0.48);
+      --gold-glow: rgba(214, 190, 138, 0.14);
+
+      --text-ivory: #F4EFE6;
+      --text-secondary: #B8B0A2;
+      --text-muted: #7C776E;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-kr-serif: 'Noto Serif KR', 'AppleMyungjo', serif;
+      --font-kr-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --font-num: 'Outfit', 'Pretendard Variable', -apple-system, sans-serif;
+
+      --radius-card: 18px;
+      --radius-row: 12px;
+      --radius-tile: 8px;
+      --radius-btn: 14px;
+
+      --transition-smooth: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      color: var(--text-ivory);
+      font-family: var(--font-kr-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(26, 42, 74, 0.62) 0%, rgba(7, 11, 20, 0) 70%),
+        radial-gradient(circle at 50% 100%, rgba(214, 190, 138, 0.045) 0%, rgba(7, 11, 20, 0) 55%);
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        16px
+        max(28px, env(safe-area-inset-bottom));
+    }
+
+    /* =========================================================================
+       3. SUBTLE CELESTIAL BACKGROUND GEOMETRY
+       ========================================================================= */
+    .celestial-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .celestial-backdrop svg {
+      position: absolute;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(620px, 145vw);
+      height: auto;
+      opacity: 0.42;
+    }
+
+    /* =========================================================================
+       4. MAIN CONTAINER (Mobile-First Column)
+       ========================================================================= */
+    .oracle-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================================
+       5. HEADER — Emblem, Service Name & Oracle Copy
+       ========================================================================= */
+    .oracle-header {
+      text-align: center;
+      padding: 6px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .oracle-emblem {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 12px rgba(214, 190, 138, 0.25));
+    }
+
+    .oracle-brand {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .oracle-headline {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(1.3rem, 5.2vw, 1.55rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.38;
+      color: var(--text-ivory);
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .oracle-subcopy {
+      font-size: 0.8125rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* Hairline Celestial Divider */
+    .celestial-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .celestial-divider::before,
+    .celestial-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 72px;
+      background: linear-gradient(90deg, transparent, var(--gold-line-strong), transparent);
+    }
+
+    .celestial-divider .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--gold-primary);
+      opacity: 0.7;
+    }
+
+    /* =========================================================================
+       6. SHARED SECTION CARD DESIGN
+       ========================================================================= */
+    .oracle-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-card);
+      padding: 18px 16px 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(214, 190, 138, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-marker {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      border: 1px solid var(--gold-primary);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .copy-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(214, 190, 138, 0.06);
+      border: 1px solid var(--gold-line);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      min-height: 32px;
+      font-family: var(--font-kr-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 0.15s ease;
+    }
+
+    .copy-mini-btn:hover {
+      background: rgba(214, 190, 138, 0.13);
+      border-color: var(--gold-line-strong);
+      color: var(--text-ivory);
+    }
+
+    .copy-mini-btn:active {
+      transform: scale(0.96);
+    }
+
+    .copy-mini-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. LOTTO 6/45 — Primary Hero Combination Orbs
+       ========================================================================= */
+    .lotto-card {
+      border-color: rgba(214, 190, 138, 0.32);
+      background: linear-gradient(180deg, rgba(17, 27, 48, 0.84) 0%, rgba(11, 18, 33, 0.82) 100%);
+    }
+
+    .lotto-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(6px, 2.2vw, 11px);
+      align-items: center;
+      justify-items: center;
+      padding: 4px 0 2px;
+    }
+
+    .lotto-orb {
+      width: 100%;
+      max-width: 56px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--bg-orb);
+      border: 1px solid rgba(214, 190, 138, 0.45);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(214, 190, 138, 0.08),
+        inset 0 1px 2px rgba(244, 239, 230, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .lotto-orb::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 190, 138, 0.16);
+      pointer-events: none;
+    }
+
+    .lotto-orb span {
+      font-family: var(--font-num);
+      font-size: clamp(1.05rem, 4.4vw, 1.32rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--text-ivory);
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       8. PENSION LOTTERY — 5 Sets × 6 Individual Digit Tiles
+       ========================================================================= */
+    .pension-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pension-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 32px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px 9px 12px;
+      background: rgba(7, 11, 20, 0.48);
+      border: 1px solid rgba(214, 190, 138, 0.14);
+      border-radius: var(--radius-row);
+      transition: border-color var(--transition-smooth), background var(--transition-smooth);
+    }
+
+    .pension-row:hover {
+      border-color: rgba(214, 190, 138, 0.3);
+      background: rgba(12, 19, 34, 0.68);
+    }
+
+    .pension-index {
+      font-family: var(--font-num);
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      text-align: left;
+      user-select: none;
+    }
+
+    .pension-digits {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(4px, 1.5vw, 7px);
+    }
+
+    .digit-tile {
+      height: clamp(34px, 9vw, 40px);
+      border-radius: var(--radius-tile);
+      background: var(--bg-tile);
+      border: 1px solid rgba(214, 190, 138, 0.2);
+      box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-num);
+      font-size: clamp(1rem, 4.2vw, 1.18rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-ivory);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .row-copy-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color var(--transition-smooth), background var(--transition-smooth), border-color var(--transition-smooth), transform 0.15s ease;
+    }
+
+    .row-copy-btn:hover {
+      color: var(--gold-primary);
+      background: rgba(214, 190, 138, 0.08);
+      border-color: rgba(214, 190, 138, 0.22);
+    }
+
+    .row-copy-btn:active {
+      transform: scale(0.92);
+    }
+
+    .row-copy-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    /* =========================================================================
+       9. BOTTOM ACTION AREA & FOOTER
+       ========================================================================= */
+    .oracle-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      border-radius: var(--radius-btn);
+      border: 1px solid rgba(214, 190, 138, 0.58);
+      background: linear-gradient(180deg, rgba(214, 190, 138, 0.18) 0%, rgba(197, 168, 111, 0.09) 100%);
+      color: var(--text-ivory);
+      font-family: var(--font-kr-sans);
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35),
+        0 0 22px rgba(214, 190, 138, 0.1),
+        inset 0 1px 0 rgba(244, 239, 230, 0.18);
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), transform 0.15s ease, box-shadow var(--transition-smooth);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, rgba(214, 190, 138, 0.25) 0%, rgba(197, 168, 111, 0.14) 100%);
+      border-color: var(--gold-primary);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(214, 190, 138, 0.18);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary .btn-star {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-primary);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary.is-spinning .btn-star {
+      transform: rotate(180deg);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--gold-line);
+      background: rgba(13, 21, 38, 0.56);
+      color: var(--text-secondary);
+      font-family: var(--font-kr-sans);
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(214, 190, 138, 0.08);
+      border-color: var(--gold-line-strong);
+      color: var(--text-ivory);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .oracle-footer {
+      text-align: center;
+      padding: 6px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-hint {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    /* =========================================================================
+       10. SUBTLE REVEAL ANIMATION (0.35s – 0.45s) & TOAST FEEDBACK
+       ========================================================================= */
+    @keyframes oracleReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-item {
+      opacity: 0;
+      animation: oracleReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px));
+      transform: translate(-50%, 14px);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--gold-line-strong);
+      color: var(--text-ivory);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(214, 190, 138, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Focus visibility for keyboard accessibility */
+    button:focus-visible {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+
+    /* Desktop slight breathing room */
+    @media (min-width: 520px) {
+      body {
+        padding-top: 36px;
+        padding-bottom: 44px;
+      }
+
+      .oracle-shell {
+        gap: 20px;
+      }
+
+      .oracle-card {
+        padding: 22px 22px 24px;
+      }
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .btn-primary.is-spinning .btn-star {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Celestial Orbital Geometry Backdrop -->
+  <div class="celestial-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="300" r="245" stroke="#D6BE8A" stroke-opacity="0.14" stroke-width="0.7" />
+      <circle cx="300" cy="300" r="192" stroke="#D6BE8A" stroke-opacity="0.12" stroke-width="0.6" stroke-dasharray="3 6" />
+      <circle cx="300" cy="300" r="134" stroke="#D6BE8A" stroke-opacity="0.16" stroke-width="0.6" />
+      <line x1="300" y1="24" x2="300" y2="576" stroke="#D6BE8A" stroke-opacity="0.08" stroke-width="0.6" />
+      <line x1="24" y1="300" x2="576" y2="300" stroke="#D6BE8A" stroke-opacity="0.08" stroke-width="0.6" />
+      <!-- Fine Constellation Points -->
+      <circle cx="152" cy="182" r="1.4" fill="#D6BE8A" fill-opacity="0.55" />
+      <circle cx="212" cy="146" r="1" fill="#F4EFE6" fill-opacity="0.4" />
+      <circle cx="446" cy="176" r="1.3" fill="#D6BE8A" fill-opacity="0.5" />
+      <circle cx="478" cy="240" r="1" fill="#F4EFE6" fill-opacity="0.35" />
+      <circle cx="118" cy="340" r="1.1" fill="#D6BE8A" fill-opacity="0.4" />
+      <circle cx="468" cy="396" r="1.4" fill="#D6BE8A" fill-opacity="0.45" />
+      <path d="M152 182 L212 146 M446 176 L478 240" stroke="#D6BE8A" stroke-opacity="0.14" stroke-width="0.6" />
+    </svg>
+  </div>
+
+  <!-- Main Application Shell -->
+  <main class="oracle-shell">
+
+    <!-- Top Header -->
+    <header class="oracle-header">
+      <div class="oracle-emblem" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="16.5" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.5" />
+          <circle cx="20" cy="20" r="11.5" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.5 3" stroke-opacity="0.45" />
+          <path d="M20 5.5L22.1 17.9L34.5 20L22.1 22.1L20 34.5L17.9 22.1L5.5 20L17.9 17.9L20 5.5Z" fill="currentColor" fill-opacity="0.92" />
+          <circle cx="20" cy="20" r="2" fill="#070B14" />
+        </svg>
+      </div>
+
+      <p class="oracle-brand">LUCKY ORACLE</p>
+      <h1 class="oracle-headline">오늘의 행운을 점지합니다.</h1>
+      <p class="oracle-subcopy">당신에게 도착한 다섯 개의 숫자와 하나의 조합.</p>
+
+      <div class="celestial-divider" aria-hidden="true">
+        <span class="dot"></span>
+      </div>
+    </header>
+
+    <!-- Middle Section 1: LOTTO 6/45 -->
+    <section class="oracle-card lotto-card" aria-labelledby="lotto-heading">
+      <div class="card-header">
+        <div class="section-title-group">
+          <span class="section-marker" aria-hidden="true"></span>
+          <h2 id="lotto-heading" class="section-title">LOTTO 6/45</h2>
+        </div>
+        <button type="button" class="copy-mini-btn" id="copy-lotto-btn" aria-label="로또 6/45 번호 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>복사</span>
+        </button>
+      </div>
+
+      <div class="lotto-grid" id="lotto-container" aria-live="polite" aria-label="추천 로또 번호 6개">
+        <!-- Populated dynamically on load -->
+      </div>
+    </section>
+
+    <!-- Middle Section 2: PENSION LOTTERY -->
+    <section class="oracle-card" aria-labelledby="pension-heading">
+      <div class="card-header">
+        <div class="section-title-group">
+          <span class="section-marker" aria-hidden="true"></span>
+          <h2 id="pension-heading" class="section-title">PENSION LOTTERY</h2>
+        </div>
+        <button type="button" class="copy-mini-btn" id="copy-pension-btn" aria-label="연금복권 5세트 전체 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>복사</span>
+        </button>
+      </div>
+
+      <div class="pension-list" id="pension-container" aria-live="polite" aria-label="추천 연금복권 번호 5세트">
+        <!-- Populated dynamically on load -->
+      </div>
+    </section>
+
+    <!-- Bottom Action Buttons -->
+    <section class="oracle-actions" aria-label="번호 생성 및 복사 동작">
+      <button type="button" class="btn-primary" id="regenerate-btn">
+        <svg class="btn-star" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2L13.9 10.1L22 12L13.9 13.9L12 22L10.1 13.9L2 12L10.1 10.1L12 2Z" fill="currentColor" />
+        </svg>
+        <span>새로운 행운 받기</span>
+      </button>
+
+      <button type="button" class="btn-secondary" id="copy-all-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>전체 번호 복사</span>
+      </button>
+    </section>
+
+    <!-- Footer Copy & Disclaimer -->
+    <footer class="oracle-footer">
+      <p class="footer-hint">새로고침을 하면 새로운 조합이 찾아옵니다.</p>
+      <p class="footer-disclaimer">모든 조합은 무작위로 생성되며, 당첨 확률을 높여주지는 않습니다.</p>
+    </footer>
+
+  </main>
+
+  <!-- Floating Copy Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">번호가 복사되었습니다</div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         1. CRYPTOGRAPHIC UNBIASED RNG ENGINE (Rejection Sampling)
+         - Equivalent to uniform Excel RANDBETWEEN(min, max) without modulo bias.
+         ======================================================================= */
+      const UINT32_RANGE = 0x100000000; // 2^32 = 4,294,967,296
+      const rngBuffer = new Uint32Array(1);
+
+      function secureRandomInt(min, max) {
+        const range = max - min + 1;
+        if (range <= 1) return min;
+
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const limit = UINT32_RANGE - (UINT32_RANGE % range);
+          let value;
+          do {
+            window.crypto.getRandomValues(rngBuffer);
+            value = rngBuffer[0];
+          } while (value >= limit);
+          return min + (value % range);
+        }
+
+        // Graceful fallback only if Web Crypto API is unavailable
+        return min + Math.floor(Math.random() * range);
+      }
+
+      /**
+       * Generate 1 set of Lotto 6/45 numbers:
+       * - 6 unique integers from 1 to 45
+       * - Sorted ascending
+       * - Formatted as 2-digit strings ("01" ~ "45")
+       */
+      function generateLottoSet() {
+        const picked = new Set();
+        while (picked.size < 6) {
+          picked.add(secureRandomInt(1, 45));
+        }
+        return Array.from(picked)
+          .sort((a, b) => a - b)
+          .map((num) => String(num).padStart(2, '0'));
+      }
+
+      /**
+       * Generate 5 sets of Pension Lottery 6-digit numbers:
+       * - Each set is 000000 ~ 999999 (digits 0~9 may repeat within a set)
+       * - Preserves leading zeros
+       * - All 5 sets are strictly distinct
+       */
+      function generatePensionSets(count = 5) {
+        const picked = new Set();
+        while (picked.size < count) {
+          const numStr = String(secureRandomInt(0, 999999)).padStart(6, '0');
+          picked.add(numStr);
+        }
+        return Array.from(picked);
+      }
+
+      /* =======================================================================
+         2. APPLICATION STATE & DOM REFERENCES
+         ======================================================================= */
+      const state = {
+        lotto: [],
+        pension: []
+      };
+
+      const lottoContainer = document.getElementById('lotto-container');
+      const pensionContainer = document.getElementById('pension-container');
+      const regenerateBtn = document.getElementById('regenerate-btn');
+      const copyLottoBtn = document.getElementById('copy-lotto-btn');
+      const copyPensionBtn = document.getElementById('copy-pension-btn');
+      const copyAllBtn = document.getElementById('copy-all-btn');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+
+      /* =======================================================================
+         3. UI RENDERING
+         ======================================================================= */
+      const COPY_ICON_SVG = `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      `;
+
+      function renderLotto(numbers) {
+        const fragment = document.createDocumentFragment();
+
+        numbers.forEach((numStr, idx) => {
+          const orb = document.createElement('div');
+          orb.className = 'lotto-orb reveal-item';
+          orb.style.animationDelay = `${idx * 35}ms`;
+
+          const span = document.createElement('span');
+          span.textContent = numStr;
+          orb.appendChild(span);
+
+          fragment.appendChild(orb);
+        });
+
+        lottoContainer.replaceChildren(fragment);
+      }
+
+      function renderPension(sets) {
+        const fragment = document.createDocumentFragment();
+
+        sets.forEach((numStr, idx) => {
+          const setLabel = String(idx + 1).padStart(2, '0');
+          const row = document.createElement('div');
+          row.className = 'pension-row reveal-item';
+          row.style.animationDelay = `${110 + idx * 45}ms`;
+
+          const indexEl = document.createElement('span');
+          indexEl.className = 'pension-index';
+          indexEl.textContent = setLabel;
+
+          const digitsWrap = document.createElement('div');
+          digitsWrap.className = 'pension-digits';
+          digitsWrap.setAttribute('aria-label', `세트 ${setLabel}: ${numStr}`);
+
+          for (const ch of numStr) {
+            const tile = document.createElement('span');
+            tile.className = 'digit-tile';
+            tile.textContent = ch;
+            digitsWrap.appendChild(tile);
+          }
+
+          const rowCopyBtn = document.createElement('button');
+          rowCopyBtn.type = 'button';
+          rowCopyBtn.className = 'row-copy-btn';
+          rowCopyBtn.setAttribute('aria-label', `연금복권 ${setLabel}번 세트 복사`);
+          rowCopyBtn.innerHTML = COPY_ICON_SVG;
+          rowCopyBtn.addEventListener('click', () => {
+            copyToClipboard(numStr);
+          });
+
+          row.append(indexEl, digitsWrap, rowCopyBtn);
+          fragment.appendChild(row);
+        });
+
+        pensionContainer.replaceChildren(fragment);
+      }
+
+      function generateAndRender() {
+        state.lotto = generateLottoSet();
+        state.pension = generatePensionSets(5);
+
+        renderLotto(state.lotto);
+        renderPension(state.pension);
+      }
+
+      /* =======================================================================
+         4. CLIPBOARD & TOAST FEEDBACK
+         ======================================================================= */
+      function showToast(message = '번호가 복사되었습니다') {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 1900);
+      }
+
+      async function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            fallbackCopyText(text);
+          }
+          showToast('번호가 복사되었습니다');
+        } catch (err) {
+          try {
+            fallbackCopyText(text);
+            showToast('번호가 복사되었습니다');
+          } catch (_) {
+            showToast('복사에 실패했습니다');
+          }
+        }
+      }
+
+      function fallbackCopyText(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+
+      function formatLottoText() {
+        return `LOTTO 6/45\n${state.lotto.join(' · ')}`;
+      }
+
+      function formatPensionText() {
+        const lines = state.pension.map((num, idx) => `${String(idx + 1).padStart(2, '0')} | ${num}`);
+        return `PENSION LOTTERY\n${lines.join('\n')}`;
+      }
+
+      function formatAllText() {
+        return `[LUCKY ORACLE]\n\n${formatLottoText()}\n\n${formatPensionText()}`;
+      }
+
+      /* =======================================================================
+         5. EVENT BINDINGS & LIFECYCLE
+         ======================================================================= */
+      regenerateBtn.addEventListener('click', () => {
+        regenerateBtn.classList.remove('is-spinning');
+        // Force reflow to restart star rotation smoothly
+        void regenerateBtn.offsetWidth;
+        regenerateBtn.classList.add('is-spinning');
+        generateAndRender();
+      });
+
+      copyLottoBtn.addEventListener('click', () => {
+        copyToClipboard(formatLottoText());
+      });
+
+      copyPensionBtn.addEventListener('click', () => {
+        copyToClipboard(formatPensionText());
+      });
+
+      copyAllBtn.addEventListener('click', () => {
+        copyToClipboard(formatAllText());
+      });
+
+      // Generate fresh numbers immediately on initial load
+      document.addEventListener('DOMContentLoaded', generateAndRender);
+
+      // Ensure bfcache restoration (iOS Safari / mobile back-forward) does not show stale numbers
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          generateAndRender();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
